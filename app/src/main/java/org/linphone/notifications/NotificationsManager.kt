@@ -735,6 +735,30 @@ class NotificationsManager
         currentlyRingingCallRemoteAddress = null
     }
 
+    private fun callNotificationIntent(call: Call, isIncoming: Boolean): Intent {
+        if (org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)) {
+            return systemDialerIntent()
+        }
+        return LinphoneUtils.getCallActivityIntent(context).apply {
+            if (isIncoming) {
+                putExtra("IncomingCall", true)
+            } else {
+                putExtra("ActiveCall", true)
+            }
+        }
+    }
+
+    private fun callNotificationPendingIntent(call: Call, isIncoming: Boolean): PendingIntent {
+        val options = Compatibility.getPendingIntentActivityOptions(true)
+        return PendingIntent.getActivity(
+            context,
+            0,
+            callNotificationIntent(call, isIncoming),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            options.toBundle()
+        )
+    }
+
     private fun systemDialerIntent(): Intent {
         val telecom = context.getSystemService(android.telecom.TelecomManager::class.java)
         val dialerPackage = try {
@@ -753,34 +777,19 @@ class NotificationsManager
         val notifiable = getNotifiableForCall(call)
 
         val systemDialerUi = org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)
-        val callNotificationIntent = if (systemDialerUi) {
-            systemDialerIntent()
-        } else {
-            LinphoneUtils.getCallActivityIntent(context).apply {
-                if (isIncoming) {
-                    putExtra("IncomingCall", true)
-                } else {
-                    putExtra("ActiveCall", true)
-                }
-            }
-        }
-        val options = Compatibility.getPendingIntentActivityOptions(true)
-        val pendingIntent = PendingIntent.getActivity(
-            context,
-            0,
-            callNotificationIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            options.toBundle()
-        )
+        // Google Dialer owns answer and hang-up for these calls. An incoming
+        // Linphone notification would offer a second answer action that opens the app.
+        val notificationIncoming = isIncoming && !systemDialerUi
+        val pendingIntent = callNotificationPendingIntent(call, notificationIncoming)
 
         val notification = createCallNotification(
             call,
             notifiable,
             pendingIntent,
-            isIncoming,
+            notificationIncoming,
             friend
         )
-        if (isIncoming) {
+        if (notificationIncoming) {
             currentlyRingingCallRemoteAddress = call.remoteAddress
             if (currentInCallServiceNotificationId == -1) {
                 Log.i("$TAG No current in-call foreground Service notification found, using this one")
@@ -1564,7 +1573,8 @@ class NotificationsManager
         call: Call,
         friend: Friend?
     ) {
-        val isIncoming = LinphoneUtils.isCallIncoming(call.state)
+        val systemDialerUi = org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)
+        val isIncoming = LinphoneUtils.isCallIncoming(call.state) && !systemDialerUi
 
         val notificationId = notifiable.notificationId
         val notification = notificationsMap[notificationId]
@@ -1572,11 +1582,11 @@ class NotificationsManager
             Log.w(
                 "$TAG Failed to find notification with ID [$notificationId], creating a new one"
             )
-            showCallNotification(call, isIncoming, friend)
+            showCallNotification(call, LinphoneUtils.isCallIncoming(call.state), friend)
             return
         }
 
-        val pendingIntent = notification.fullScreenIntent
+        val pendingIntent = callNotificationPendingIntent(call, isIncoming)
         val newNotification = createCallNotification(
             call,
             notifiable,

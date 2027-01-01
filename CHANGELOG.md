@@ -12,6 +12,10 @@ Group changes to describe their impact on the project, as follows:
 
 ## [6.3.0] - Unreleased
 
+### Fixed
+- System dialer calls on a SIP calling account stay on the phone app call screen
+- Calling-account calls are not also handed to the in-app telecom bridge
+
 ### Added
 - Client secret support to OIDC authentication
 - Call Redirection Service APIs allowing to redirect a GSM call to a SIP address via Linphone

@@ -107,7 +107,10 @@ class TelecomManager
     fun onCallCreated(call: Call) {
         Log.i("$TAG Call to [${call.remoteAddress.asStringUriOnly()}] created in state [${call.state}]")
 
-        if (GoogleDialerAccounts.owns(call) || GoogleDialerAccounts.placingOutgoing) {
+        if (GoogleDialerAccounts.owns(call) ||
+            GoogleDialerAccounts.placingOutgoing ||
+            GoogleDialerAccounts.usesSystemCallUi(call)
+        ) {
             Log.i("$TAG Call is handled by a system calling account, skipping CallsManager")
             return
         }

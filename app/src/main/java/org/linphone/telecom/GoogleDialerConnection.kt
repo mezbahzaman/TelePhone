@@ -28,6 +28,7 @@ import androidx.annotation.AnyThread
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.core.Call
 import org.linphone.core.tools.Log
+import org.linphone.utils.AudioUtils
 
 class GoogleDialerConnection : Connection() {
     companion object {
@@ -42,6 +43,14 @@ class GoogleDialerConnection : Connection() {
     @Volatile
     private var finished = false
 
+    @Volatile
+    private var pendingAnswer = false
+
+    @Volatile
+    private var pendingHangupCause: Int? = null
+
+    fun hasEnded(): Boolean = finished
+
     init {
         connectionCapabilities = CAPABILITY_HOLD or CAPABILITY_SUPPORT_HOLD or CAPABILITY_MUTE
         audioModeIsVoip = true
@@ -49,6 +58,16 @@ class GoogleDialerConnection : Connection() {
 
     fun bind(call: Call) {
         this.call = call
+        val hangupCause = pendingHangupCause
+        if (hangupCause != null) {
+            pendingHangupCause = null
+            hangUp(hangupCause)
+            return
+        }
+        if (pendingAnswer) {
+            pendingAnswer = false
+            onAnswer()
+        }
         onLinphoneState(call, call.state)
     }
 
@@ -65,7 +84,7 @@ class GoogleDialerConnection : Connection() {
                 Call.State.Connected, Call.State.StreamsRunning -> setActive()
                 Call.State.Pausing, Call.State.Paused, Call.State.PausedByRemote -> setOnHold()
                 Call.State.Resuming -> setActive()
-                Call.State.End -> finish(DisconnectCause.LOCAL, "Call ended")
+                Call.State.End, Call.State.Released -> finish(DisconnectCause.LOCAL, "Call ended")
                 Call.State.Error -> finish(DisconnectCause.ERROR, "Call failed")
                 else -> {}
             }
@@ -82,7 +101,10 @@ class GoogleDialerConnection : Connection() {
         Log.i("$TAG Answer requested")
         val current = call
         if (current == null) {
-            finish(DisconnectCause.ERROR, "No call to answer")
+            if (pendingHangupCause == null && !finished) {
+                Log.i("$TAG Answer arrived before the SIP call was attached")
+                pendingAnswer = true
+            }
             return
         }
         coreContext.postOnCoreThread {
@@ -149,21 +171,32 @@ class GoogleDialerConnection : Connection() {
         coreContext.postOnCoreThread {
             try {
                 coreContext.core.isMicEnabled = !state.isMuted
+                val current = call ?: return@postOnCoreThread
+                when (state.route) {
+                    CallAudioState.ROUTE_SPEAKER -> AudioUtils.routeAudioToSpeaker(current)
+                    CallAudioState.ROUTE_BLUETOOTH -> AudioUtils.routeAudioToBluetooth(current)
+                    CallAudioState.ROUTE_WIRED_HEADSET -> AudioUtils.routeAudioToHeadset(current)
+                    CallAudioState.ROUTE_EARPIECE -> AudioUtils.routeAudioToEarpiece(current)
+                }
             } catch (e: Exception) {
-                Log.e("$TAG Failed to apply mute state: $e")
+                Log.e("$TAG Failed to apply audio state: $e")
             }
         }
     }
 
     private fun hangUp(cause: Int) {
         val current = call
-        if (current != null) {
-            coreContext.postOnCoreThread {
-                try {
-                    coreContext.terminateCall(current)
-                } catch (e: Exception) {
-                    Log.e("$TAG Failed to end call: $e")
-                }
+        if (current == null) {
+            pendingAnswer = false
+            pendingHangupCause = cause
+            finish(cause, "Ended")
+            return
+        }
+        coreContext.postOnCoreThread {
+            try {
+                coreContext.terminateCall(current)
+            } catch (e: Exception) {
+                Log.e("$TAG Failed to end call: $e")
             }
         }
         finish(cause, "Ended")

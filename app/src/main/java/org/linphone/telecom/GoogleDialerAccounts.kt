@@ -79,6 +79,19 @@ object GoogleDialerAccounts {
                 reportIncoming(call)
             }
             connectionFor(call)?.onLinphoneState(call, state)
+            if (state == Call.State.End || state == Call.State.Error || state == Call.State.Released) {
+                forget(call)
+            }
+        }
+
+        @WorkerThread
+        override fun onAccountRegistrationStateChanged(
+            core: Core,
+            account: Account,
+            state: org.linphone.core.RegistrationState?,
+            message: String
+        ) {
+            sync(core)
         }
     }
 
@@ -289,16 +302,19 @@ object GoogleDialerAccounts {
         coreContext.postOnCoreThread { core ->
             try {
                 if (address == null) {
+                    finishOutgoing()
                     connection.failFromTelecom("Missing destination")
                     return@postOnCoreThread
                 }
                 val account = findAccount(core, handle)
                 if (account == null) {
+                    finishOutgoing()
                     connection.failFromTelecom("No SIP account matches this calling account")
                     return@postOnCoreThread
                 }
                 val remote = resolveAddress(core, account, address)
                 if (remote == null) {
+                    finishOutgoing()
                     connection.failFromTelecom("Could not read the number")
                     return@postOnCoreThread
                 }
@@ -310,7 +326,7 @@ object GoogleDialerAccounts {
                     localAddress = account.params.identityAddress,
                     skipNetworkReachabilityTest = true
                 )
-                val call = core.calls.firstOrNull { callKey(it) !in before } ?: core.currentCall
+                val call = core.calls.firstOrNull { callKey(it) !in before }
                 if (call == null) {
                     finishOutgoing()
                     connection.failFromTelecom("The call did not start")
@@ -334,12 +350,18 @@ object GoogleDialerAccounts {
         val key = extras?.getString(EXTRA_CALL_KEY)
             ?: extras?.getBundle(TelecomManager.EXTRA_INCOMING_CALL_EXTRAS)?.getString(EXTRA_CALL_KEY)
         val call = core.calls.firstOrNull { callKey(it) == key }
-            ?: core.calls.firstOrNull { LinphoneUtils.isCallIncoming(it.state) }
+            ?: core.calls.singleOrNull { LinphoneUtils.isCallIncoming(it.state) }
         if (call == null) {
             Log.e("$TAG No incoming SIP call found for the system dialer")
             return null
         }
         remember(call, connection)
+        if (connection.hasEnded()) {
+            Log.w("$TAG System dialer ended the incoming call before it was attached")
+            coreContext.terminateCall(call)
+            forget(call)
+            return null
+        }
         connection.bind(call)
         return call
     }

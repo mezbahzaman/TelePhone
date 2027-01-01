@@ -137,6 +137,9 @@ class TelecomConnectionService : ConnectionService() {
         if (key == null || !coreContext.isReady()) return
         coreContext.postOnCoreThread { core ->
             val call = core.calls.firstOrNull { GoogleDialerAccounts.callKey(it) == key }
+                ?: core.calls.firstOrNull {
+                    GoogleDialerAccounts.owns(it) && org.linphone.utils.LinphoneUtils.isCallIncoming(it.state)
+                }
             if (call != null) {
                 Log.w("$TAG Declining incoming call because the system dialer could not show it")
                 coreContext.terminateCall(call)

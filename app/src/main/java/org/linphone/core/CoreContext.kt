@@ -826,8 +826,9 @@ class CoreContext
         }
 
         contactsManager.onCoreStarted(core)
-        telecomManager.onCoreStarted(core)
+        // Calling accounts must claim a call before CallsManager or notifications see it.
         org.linphone.telecom.GoogleDialerAccounts.onCoreStarted(core)
+        telecomManager.onCoreStarted(core)
         notificationsManager.onCoreStarted(core, oldVersion < 600000) // Re-create channels when migrating from a non 6.0 version
         Log.i("$TAG Started contacts, telecom & notifications managers")
 
