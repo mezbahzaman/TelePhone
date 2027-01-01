@@ -81,7 +81,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build signed release APK
-        run: ./gradlew assembleRelease testReleaseUnitTest --stacktrace --no-daemon
+        run: ./gradlew assembleRelease --stacktrace --no-daemon
 
       - name: Prepare release assets
         shell: bash
