@@ -46,14 +46,18 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android platform and build tools
         run: |
-          sdkmanager --list_installed || true
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platform-tools" "platforms;android-37.2" "build-tools;37.0.0"
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="${ANDROID_HOME}"
+          SDKMGR="$(command -v sdkmanager || true)"
+          if [ -z "${SDKMGR}" ]; then
+            SDKMGR="$(find "${ANDROID_HOME}" -path '*/bin/sdkmanager' | sort | tail -n 1)"
+          fi
+          echo "Using sdkmanager: ${SDKMGR}"
+          yes | "${SDKMGR}" --licenses >/dev/null || true
+          yes | "${SDKMGR}" "platform-tools" "platforms;android-37.2" "build-tools;37.0.0"
+          echo "${ANDROID_HOME}" >> "$GITHUB_PATH"
 
       - name: Configure release signing
         run: |
