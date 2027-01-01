@@ -10,8 +10,13 @@
     <color name="background_color_dark_mode">#191919</color>
     <color name="background_color_alt_dark_mode">#303030</color>
 
-    <color name="orange_main_100">#FFEACB</color>
-    <color name="orange_main_500">#FF5E00</color>
+    <color name="orange_main_100">#E5F8EB</color>
+    <color name="orange_main_500">#34C759</color>
+    <color name="dialer_key_text">#1C1C1E</color>
+    <color name="dialer_key_letters">#8E8E93</color>
+    <color name="recents_chip_selected">#1C1C1E</color>
+    <color name="recents_chip_selected_text">#FFFFFF</color>
+    <color name="recents_chip_idle">#F2F2F7</color>
 
     <color name="gray_main2_100">#EEF6F8</color>
     <color name="gray_main2_200">#DFECF2</color>
@@ -33,7 +38,7 @@
     <color name="gray_600">#2E3030</color>
     <color name="gray_700">#383939</color>
     <color name="gray_800">#0F0F0F</color>
-    <color name="gray_900">#070707</color>
+    <color name="gray_900">#1C1C1E</color>
 
     <color name="red_danger_100">#FBE9E9</color>
     <color name="red_danger_500">#DD5F5F</color>

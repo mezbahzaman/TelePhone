@@ -12,7 +12,8 @@
         <!-- Customize your theme here. -->
         <item name="android:windowActivityTransitions">true</item>
         <item name="android:windowBackground">@color/bc_white</item>
-        <item name="android:statusBarColor">?attr/color_main1_500</item>
+        <item name="android:statusBarColor">@color/bc_white</item>
+        <item name="android:windowLightStatusBar">true</item>
 
         <item name="color_main1_100">@color/orange_main_100</item>
         <item name="color_main1_500">@color/orange_main_500</item>
@@ -148,43 +149,73 @@
 
     <!-- In-call application theme. -->
     <style name="Theme.LinphoneInCall" parent="Theme.Linphone">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallTerracotta" parent="Theme.LinphoneTerracotta">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallLavender" parent="Theme.LinphoneLavender">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallHoney" parent="Theme.LinphoneHoney">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallBurgundy" parent="Theme.LinphoneBurgundy">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallMint" parent="Theme.LinphoneMint">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallCoral" parent="Theme.LinphoneCoral">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallPlum" parent="Theme.LinphonePlum">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallTitanium" parent="Theme.LinphoneTitanium">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneInCallMineralBlue" parent="Theme.LinphoneMineralBlue">
-        <item name="android:windowBackground">@color/gray_600</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:statusBarColor">@color/gray_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/gray_900</item>
     </style>
 
     <style name="Theme.LinphoneDialog" parent="Theme.Material3.DayNight.NoActionBar">

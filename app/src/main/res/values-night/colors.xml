@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="recents_chip_selected">#F2F2F7</color>
+    <color name="recents_chip_selected_text">#1C1C1E</color>
+    <color name="recents_chip_idle">#2C2C2E</color>
+    <color name="dialer_key_text">#F2F2F7</color>
+</resources>

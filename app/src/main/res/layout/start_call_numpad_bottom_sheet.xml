@@ -19,7 +19,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/shape_bottom_sheet_background"
+        android:background="?attr/color_background_contrast_in_dark_mode"
         android:clickable="true"
         android:focusable="true"
         android:layoutDirection="ltr"
@@ -66,7 +66,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_1"
-            layout="@layout/call_numpad_digit_with_voicemail"
+            layout="@layout/dialer_numpad_digit_with_voicemail"
             bind:digit="@{`1`}"
             bind:model="@{model}"
             app:layout_constraintWidth_max="@dimen/call_dtmf_button_max_width"
@@ -76,7 +76,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_2"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`2`}"
             bind:letters="@{`abc`}"
             bind:model="@{model}"
@@ -87,7 +87,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_3"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`3`}"
             bind:letters="@{`def`}"
             bind:model="@{model}"
@@ -98,7 +98,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_4"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`4`}"
             bind:letters="@{`ghi`}"
             bind:model="@{model}"
@@ -109,7 +109,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_5"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`5`}"
             bind:letters="@{`jkl`}"
             bind:model="@{model}"
@@ -120,7 +120,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_6"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`6`}"
             bind:letters="@{`mno`}"
             bind:model="@{model}"
@@ -131,7 +131,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_7"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`7`}"
             bind:letters="@{`pqrs`}"
             bind:model="@{model}"
@@ -142,7 +142,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_8"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`8`}"
             bind:letters="@{`tuv`}"
             bind:model="@{model}"
@@ -153,7 +153,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_9"
-            layout="@layout/call_numpad_digit_with_letters"
+            layout="@layout/dialer_numpad_digit_with_letters"
             bind:digit="@{`9`}"
             bind:letters="@{`wxyz`}"
             bind:model="@{model}"
@@ -164,7 +164,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_star"
-            layout="@layout/call_numpad_digit"
+            layout="@layout/dialer_numpad_digit"
             bind:digit="@{`*`}"
             bind:model="@{model}"
             app:layout_constraintWidth_max="@dimen/call_dtmf_button_max_width"
@@ -174,7 +174,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_0"
-            layout="@layout/call_numpad_digit_with_plus"
+            layout="@layout/dialer_numpad_digit_with_plus"
             bind:digit="@{`0`}"
             bind:model="@{model}"
             app:layout_constraintWidth_max="@dimen/call_dtmf_button_max_width"
@@ -184,7 +184,7 @@
         <include
             style="@style/numpad_button_style"
             android:id="@+id/digit_sharp"
-            layout="@layout/call_numpad_digit"
+            layout="@layout/dialer_numpad_digit"
             bind:digit="@{`#`}"
             bind:model="@{model}"
             app:layout_constraintWidth_max="@dimen/call_dtmf_button_max_width"
@@ -194,16 +194,13 @@
         <ImageView
             android:id="@+id/call"
             android:onClick="@{() -> model.onCallClicked()}"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/call_button_size"
-            android:paddingStart="30dp"
-            android:paddingTop="15dp"
-            android:paddingEnd="30dp"
-            android:paddingBottom="15dp"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:padding="18dp"
             android:src="@drawable/phone"
             android:contentDescription="@string/content_description_call_start"
             android:elevation="3dp"
-            android:background="@drawable/squircle_green_button_background"
+            android:background="@drawable/circle_green_call_button"
             android:visibility="@{showCallTransferIcon ? View.GONE : View.VISIBLE}"
             app:tint="@color/bc_white"
             app:layout_constraintStart_toStartOf="@id/digit_0"
@@ -223,7 +220,7 @@
             android:src="@drawable/phone_transfer"
             android:contentDescription="@string/content_description_call_start"
             android:elevation="3dp"
-            android:background="@drawable/squircle_green_button_background"
+            android:background="@drawable/circle_green_call_button"
             android:visibility="@{showCallTransferIcon ? View.VISIBLE : View.GONE, default=gone}"
             app:tint="@color/bc_white"
             app:layout_constraintStart_toStartOf="parent"
@@ -240,11 +237,11 @@
             android:src="@drawable/backspace_fill"
             android:contentDescription="@string/content_description_erase_last_input"
             android:padding="15dp"
-            android:background="@drawable/in_call_numpad_button_background"
+            android:background="@drawable/dialer_key_background"
             app:layout_constraintStart_toStartOf="@id/digit_sharp"
             app:layout_constraintEnd_toEndOf="@id/digit_sharp"
             app:layout_constraintTop_toTopOf="@id/call_barrier"
-            app:tint="@color/bc_white" />
+            app:tint="?attr/color_main2_900" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
