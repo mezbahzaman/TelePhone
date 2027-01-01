@@ -28,7 +28,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/top_bar_height"
-        android:background="?attr/color_main2_000">
+        android:background="@drawable/shape_squircle_main1_500_r10_bottom">
 
         <androidx.constraintlayout.widget.Group
             android:layout_width="wrap_content"
@@ -82,7 +82,7 @@
             android:layout_marginEnd="10dp"
             android:gravity="center_vertical"
             android:text="@{viewModel.title, default=`Title`}"
-            android:textColor="?attr/color_main2_600"
+            android:textColor="?attr/color_on_main"
             android:textSize="20sp"
             android:includeFontPadding="false"
             app:layout_constraintEnd_toStartOf="@id/search_toggle"
@@ -134,11 +134,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
-            android:textColorHint="?attr/color_main2_500"
+            android:textColorHint="?attr/color_grey_200"
             app:hintEnabled="false"
             app:hintAnimationEnabled="false"
-            app:hintTextColor="?attr/color_main2_500"
-            app:boxBackgroundColor="@android:color/transparent"
+            app:hintTextColor="?attr/color_grey_200"
             app:boxStrokeWidth="0dp"
             app:boxStrokeWidthFocused="0dp"
             app:layout_constraintEnd_toStartOf="@id/clear_field"
@@ -149,8 +148,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:textCursorDrawable="@null"
-                android:textColor="?attr/color_main2_600"
-                android:textColorHint="?attr/color_main2_500"
+                android:textColor="?attr/color_on_main"
+                android:textColorHint="?attr/color_on_main"
                 android:textSize="16sp"
                 android:inputType="text"
                 android:paddingVertical="1dp"

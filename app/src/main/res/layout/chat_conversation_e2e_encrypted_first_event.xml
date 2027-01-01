@@ -34,7 +34,7 @@
             android:adjustViewBounds="true"
             android:contentDescription="@null"
             android:src="@drawable/lock_simple"
-            app:tint="@color/info_500"
+            app:tint="@color/blue_info_500"
             app:layout_constraintTop_toTopOf="@id/secured_title"
             app:layout_constraintBottom_toBottomOf="@id/secured_subtitle"
             app:layout_constraintStart_toStartOf="@id/secured_background"/>
@@ -49,7 +49,7 @@
             android:layout_marginEnd="15dp"
             android:text="@string/conversation_end_to_end_encrypted_event_title"
             android:textSize="12sp"
-            android:textColor="@color/info_500"
+            android:textColor="@color/blue_info_500"
             app:layout_constraintStart_toEndOf="@id/secured_icon"
             app:layout_constraintEnd_toEndOf="@id/secured_background"
             app:layout_constraintTop_toTopOf="parent"/>

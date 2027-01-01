@@ -1,19 +1,18 @@
 # TelePhone
 
-TelePhone is a fork of [Linphone Android](https://github.com/BelledonneCommunications/linphone-android) with a complete **Google Pixel / Material 3** interface and the original custom **Google Dialer / Android Telecom calling-account** integration preserved.
+TelePhone is a fork of [Linphone Android](https://github.com/BelledonneCommunications/linphone-android) that keeps the familiar default Linphone interface while adding a tighter **Google Dialer / Android Telecom calling-account** integration.
 
-Each configured SIP account is published as an Android Telecom calling account, so the stock Google Phone app can offer it next to SIM cards. Calls placed from the Google Phone app with a SIP calling account stay on TelePhone's call screen, while the full SIP softphone feature set (accounts, push, chat, meetings, recording, audio routing and more) remains available.
+Each configured SIP account is published as an Android Telecom calling account, so the stock Google Phone app can offer it next to SIM cards. Calls placed from the Google Phone app with a SIP calling account stay on the stock dialer call UI, while the full SIP softphone feature set (accounts, push, chat, meetings, recording, audio routing and more) remains available.
 
 ## Highlights
 
-- **Authentic Material 3 (Material You) design** — Pixel tonal surfaces, pill-shaped controls, Material 3 shapes, motion and edge-to-edge system bars.
-- **Google Sans typography** throughout the user interface.
-- **Material Symbols Rounded** icon set with 158 redrawn vector icons.
-- **Appearance settings** — choose `System`, `Light`, `Dark` or **AMOLED Black**, and enable **Dynamic Color (Material You)** on Android 12+ to follow the system wallpaper palette.
-- **Adaptive launcher and splash icon** with monochrome themed-icon support.
-- Redesigned main shell, Recents, Contacts, Dialpad, Call / Incoming / Conference screens, Assistant / Login, Settings, chat, meetings and dialogs.
-- Direct **Calling accounts** shortcut at the top of Settings.
-- Zero changes to SIP / Liblinphone core logic or the custom Telegram/Google Dialer Telecom integration.
+- **Default Linphone look and feel** — the upstream Linphone layouts, colours, typography and icons are preserved.
+- **No custom splash screen** — the app opens straight into the main interface.
+- **Modern centered launcher icon** — a color-bleeding gradient adaptive icon with a centered phone glyph, safe-zone spacing, a dedicated monochrome themed icon, and matching calling-account icon.
+- **Theme colours in User interface settings** — choose Orange, Gray, Blue, Red, Terracotta, Lavender, Honey, Burgundy, Mint, Coral, Plum, Titanium or Mineral Blue, alongside the System / Light / Dark theme selector.
+- **Cleaner Google Dialer calling account** — shows only the SIP account display name and the TelePhone app icon, without exposing the SIP address in the calling-account picker.
+- **Telecom integration improvements** — keeps the calling-account icon and label consistent, avoids SIP URI leakage in calling-account labels, and preserves the existing outgoing/incoming call and call-redirection behaviour.
+- **Gradle/CI release pipeline** — debug CI builds plus signed GitHub Releases with checksums.
 
 ## Download
 
@@ -32,28 +31,30 @@ sha256sum -c SHA256SUMS.txt
 
 ## Google Dialer / Calling accounts setup
 
-1. Install and launch TelePhone, then configure at least one SIP account and make sure it is registered.
-2. Open **Settings → Calling accounts** (also available under **Settings → Calls → Advanced calls settings → Calling accounts**). Grant the Phone account / calling account permission if prompted.
+1. Install and launch TelePhone, then configure at least one SIP account and make sure it is registered. Set a display name on the account if you want a friendly name in the dialer.
+2. Open **Settings → Calls → Advanced calls settings → Calling accounts** (or the system calling-accounts screen shown there).
 3. Enable each SIP account as a calling account.
 4. Open the **Google Phone (Google Dialer)** app → **Settings → Calling accounts**.
-5. Select the TelePhone SIP account you want to use and enable it for calls. Choose it as the default calling account if desired.
-6. Place a call from Google Dialer using that account. The call stays on TelePhone's in-call screen.
+5. Select the TelePhone SIP account and enable it for calls. Choose it as the default calling account if desired.
+6. Place a call from Google Dialer using that account. The call stays on the Google Dialer call UI.
+
+The calling-account entry in Google Dialer shows the account display name and the TelePhone app icon only; the SIP address is no longer displayed there.
+
+## Appearance / User interface settings
+
+Open **Settings → User interface**:
+
+- **Theme**: Auto, Light theme, Dark theme.
+- **Main color**: Orange (default), Gray, Blue, Red, Terracotta, Lavender, Honey, Burgundy, Mint, Coral, Plum, Titanium, Mineral Blue.
+- **Automatically open dialpad** and the other default Linphone UI options.
 
 ## Screenshots
 
-> Screenshots are added to the `docs/screenshots/` directory and linked here after a release build is captured on a Pixel device or emulator.
+> Screenshots are added to the `docs/screenshots/` directory and linked here after a release build is captured on a device or emulator.
 
-| Recents | Dialpad | Calling accounts | Appearance |
+| Recents | Dialpad | Calling accounts | User interface |
 | --- | --- | --- | --- |
 | _Coming soon_ | _Coming soon_ | _Coming soon_ | _Coming soon_ |
-
-## Appearance settings
-
-Open **Settings → Appearance**:
-
-- **Theme**: `System default`, `Light`, `Dark`, `AMOLED Black`
-- **Dynamic Color (Material You)**: available on Android 12 (API 31) and newer. Uses the wallpaper-derived system accent and neutral palettes, including an AMOLED override when AMOLED Black is selected.
-- **Automatic dialpad** and layout options.
 
 ## Building
 
@@ -68,7 +69,7 @@ To build locally you can still use Gradle with JDK 21 and Android SDK platform `
 ./gradlew assembleDebug
 ```
 
-Release signing is configured through `keystore.properties` and `bc-android.keystore`, or in CI via `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD` and `RELEASE_KEY_ALIAS` repository secrets. The official TelePhone releases are signed with a stable release key stored in repository Actions secrets, so future versions install as normal updates. Builds signed with a different key (including older releases signed before the key was stored, or local debug builds) require a one-time uninstall before installing.
+Release signing is configured through `keystore.properties` and `bc-android.keystore`, or in CI via `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD` and `RELEASE_KEY_ALIAS` repository secrets. Official TelePhone releases are signed with a stable release key stored in repository Actions secrets, so releases from `v6.3.0.2` onward install as normal updates. Older releases signed with a temporary key require a one-time uninstall before installing.
 
 ## Attribution and licenses
 
@@ -76,9 +77,9 @@ TelePhone is based on [Linphone Android](https://github.com/BelledonneCommunicat
 
 - **TelePhone / Linphone Android application code**: GNU General Public License v3.0 (GPLv3) — see [`LICENSE`](LICENSE). This fork is distributed under the same GPLv3 terms.
 - **Linphone SDK**: dual-licensed GPLv3 / proprietary by Belledonne Communications; this fork uses the GPLv3 option.
-- **Google Sans** (and Google Sans Text): © Google, licensed under the [SIL Open Font License 1.1](https://github.com/google/fonts/tree/main/ofl/googlesans). Font files are bundled in `app/src/main/res/font/`.
-- **Material Symbols Rounded** icons: © Google, licensed under the [Apache License 2.0](https://github.com/google/material-design-icons/blob/master/LICENSE). Icon vectors are bundled under `app/src/main/res/drawable/`.
+- **Noto Sans**: licensed under the [SIL Open Font License 1.1](https://github.com/google/fonts/tree/main/ofl/notosans). The upstream Linphone font assets are preserved.
 - **Material Components for Android**, **AndroidX** and other libraries retain their respective Apache 2.0 / project licenses.
+- The TelePhone launcher icon and calling-account icon are original vector assets created for this fork.
 
 ## Upstream documentation
 

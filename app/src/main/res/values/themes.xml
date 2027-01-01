@@ -1,549 +1,227 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppSplashScreenTheme" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/m3_surface</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_phone</item>
+        <item name="windowSplashScreenBackground">@color/bc_white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/linphone_splashscreen</item>
         <item name="postSplashScreenTheme">@style/Theme.Linphone</item>
     </style>
 
+    <!-- Base application theme. -->
     <style name="Theme.Linphone" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- https://developer.android.com/guide/topics/display-cutout#best_practices_for_display_cutout_support -->
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <!-- Customize your theme here. -->
         <item name="android:windowActivityTransitions">true</item>
-        <item name="android:windowBackground">@color/m3_surface</item>
-        <item name="android:statusBarColor">@color/m3_surface</item>
-        <item name="android:navigationBarColor">@color/m3_surface</item>
-        <item name="android:colorBackground">@color/m3_surface</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="colorPrimary">@color/m3_primary</item>
-        <item name="colorOnPrimary">@color/m3_on_primary</item>
-        <item name="colorPrimaryContainer">@color/m3_primary_container</item>
-        <item name="colorOnPrimaryContainer">@color/m3_on_primary_container</item>
-        <item name="colorSecondary">@color/m3_secondary</item>
-        <item name="colorOnSecondary">@color/m3_on_secondary</item>
-        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
-        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
-        <item name="colorTertiary">@color/m3_tertiary</item>
-        <item name="colorOnTertiary">@color/m3_on_tertiary</item>
-        <item name="colorTertiaryContainer">@color/m3_tertiary_container</item>
-        <item name="colorOnTertiaryContainer">@color/m3_on_tertiary_container</item>
-        <item name="colorSurface">@color/m3_surface_bright</item>
-        <item name="colorOnSurface">@color/m3_on_surface</item>
-        <item name="colorSurfaceVariant">@color/m3_surface_container</item>
-        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
-        <item name="colorOutline">@color/m3_outline</item>
-        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
-        <item name="colorError">@color/m3_error</item>
-        <item name="colorOnError">@color/m3_on_error</item>
-        <item name="colorSurfaceContainer">@color/m3_surface_container</item>
-        <item name="colorSurfaceContainerLow">@color/m3_surface_container_low</item>
-        <item name="colorSurfaceContainerLowest">@color/m3_surface_container_lowest</item>
-        <item name="colorSurfaceContainerHigh">@color/m3_surface_container_high</item>
-        <item name="colorSurfaceContainerHighest">@color/m3_surface_container_highest</item>
+        <item name="android:windowBackground">@color/bc_white</item>
+        <item name="android:statusBarColor">?attr/color_main1_500</item>
 
-        <item name="color_main1_100">@color/m3_primary_container</item>
-        <item name="color_main1_500">@color/m3_primary</item>
+        <item name="color_main1_100">@color/orange_main_100</item>
+        <item name="color_main1_500">@color/orange_main_500</item>
 
-        <item name="color_main2_000">@color/m3_surface</item>
-        <item name="color_main2_100">@color/m3_surface_container_low</item>
-        <item name="color_main2_200">@color/m3_surface_container</item>
-        <item name="color_main2_300">@color/m3_outline_variant</item>
-        <item name="color_main2_400">@color/m3_outline</item>
-        <item name="color_main2_500">@color/m3_on_surface_variant</item>
-        <item name="color_main2_600">@color/m3_on_surface</item>
-        <item name="color_main2_700">#1B1B1F</item>
-        <item name="color_main2_800">#141518</item>
-        <item name="color_main2_900">#000000</item>
+        <item name="color_main2_000">@color/bc_white</item>
+        <item name="color_main2_100">@color/gray_main2_100</item>
+        <item name="color_main2_200">@color/gray_main2_200</item>
+        <item name="color_main2_300">@color/gray_main2_300</item>
+        <item name="color_main2_400">@color/gray_main2_400</item>
+        <item name="color_main2_500">@color/gray_main2_500</item>
+        <item name="color_main2_600">@color/gray_main2_600</item>
+        <item name="color_main2_700">@color/gray_main2_700</item>
+        <item name="color_main2_800">@color/gray_main2_800</item>
+        <item name="color_main2_900">@color/bc_black</item>
 
-        <item name="color_grey_100">@color/m3_surface_container_low</item>
-        <item name="color_grey_200">@color/m3_surface_container</item>
-        <item name="color_grey_300">@color/m3_outline_variant</item>
-        <item name="color_grey_400">@color/m3_outline</item>
-        <item name="color_grey_500">#5F6368</item>
-        <item name="color_grey_600">#3C4043</item>
-        <item name="color_grey_800">#202124</item>
-        <item name="color_grey_900">#000000</item>
+        <item name="color_grey_100">@color/gray_100</item>
+        <item name="color_grey_200">@color/gray_200</item>
+        <item name="color_grey_300">@color/gray_300</item>
+        <item name="color_grey_400">@color/gray_400</item>
+        <item name="color_grey_500">@color/gray_500</item>
+        <item name="color_grey_600">@color/gray_600</item>
+        <item name="color_grey_800">@color/gray_800</item>
+        <item name="color_grey_900">@color/gray_900</item>
 
-        <item name="color_danger_100">@color/m3_error_container</item>
-        <item name="color_danger_500">@color/m3_error</item>
-        <item name="color_danger_600">#8C1D18</item>
-        <item name="color_danger_700">#601410</item>
-        <item name="color_danger_900">#410E0B</item>
+        <item name="color_danger_100">@color/red_danger_100</item>
+        <item name="color_danger_500">@color/red_danger_500</item>
+        <item name="color_danger_600">@color/red_danger_600</item>
+        <item name="color_danger_700">@color/red_danger_700</item>
 
         <item name="color_success_100">@color/green_success_100</item>
         <item name="color_success_200">@color/green_success_200</item>
-        <item name="color_success_500">@color/m3_tertiary</item>
-        <item name="color_success_700">@color/m3_on_tertiary_container</item>
-        <item name="color_success_900">#072711</item>
+        <item name="color_success_500">@color/green_success_500</item>
+        <item name="color_success_700">@color/green_success_700</item>
+        <item name="color_success_900">@color/green_success_900</item>
 
-        <item name="color_info_500">@color/m3_secondary</item>
+        <item name="color_info_500">@color/blue_info_500</item>
 
         <item name="color_warning_100">@color/orange_warning_100</item>
         <item name="color_warning_600">@color/orange_warning_600</item>
         <item name="color_warning_900">@color/orange_warning_900</item>
-        <item name="color_plain_text_security_warning_600">@color/orange_warning_600</item>
+        <item name="color_plain_text_security_warning_600">@color/orange_plain_text_security_warning_600</item>
 
         <item name="color_offline_100">@color/gray_offline_100</item>
         <item name="color_offline_900">@color/gray_offline_900</item>
 
-        <item name="color_on_main">@color/m3_on_primary</item>
-        <item name="color_background_contrast_in_dark_mode">#FFFFFF</item>
-        <item name="color_separator">#E1E6EE</item>
-        <item name="color_text">@color/m3_on_surface</item>
-        <item name="color_hint_text">@color/m3_outline</item>
+        <item name="color_on_main">@color/bc_white</item>
+        <item name="color_background_contrast_in_dark_mode">@color/bc_white</item>
+        <item name="color_separator">@color/gray_main2_200</item>
+        <item name="color_text">@color/gray_main2_600</item>
+        <item name="color_hint_text">@color/gray_main2_400</item>
 
-        <item name="color_text_field_background">@color/m3_surface_container_low</item>
-        <item name="color_avatar_background">@color/m3_primary_container</item>
-        <item name="color_avatar_text">@color/m3_on_primary_container</item>
+        <item name="color_text_field_background">@color/gray_100</item>
+        <item name="color_avatar_background">@color/gray_main2_200</item>
+        <item name="color_avatar_text">@color/gray_main2_600</item>
 
-        <item name="color_chat_bubble_incoming">@color/m3_surface_container_low</item>
-        <item name="color_chat_bubble_outgoing">@color/m3_primary_container</item>
-        <item name="color_chat_bubble_reply">@color/m3_surface_container</item>
-        <item name="color_chat_bubble_file">@color/m3_surface_container</item>
+        <item name="color_chat_bubble_incoming">@color/gray_main2_100</item>
+        <item name="color_chat_bubble_outgoing">@color/orange_main_100</item>
+        <item name="color_chat_bubble_reply">@color/gray_200</item>
+        <item name="color_chat_bubble_file">@color/gray_main2_200</item>
 
-        <item name="color_message_text_field_background">#FFFFFF</item>
-        <item name="color_conversation_send_area_background">@color/m3_surface_container_low</item>
+        <item name="color_message_text_field_background">@color/bc_white</item>
+        <item name="color_conversation_send_area_background">@color/gray_100</item>
 
-        <item name="color_button_background">@color/m3_surface_container</item>
-        <item name="color_button_pressed_background">@color/m3_surface_container_high</item>
-        <item name="color_button_disabled_background">@color/m3_surface_container_low</item>
+        <item name="color_button_background">@color/gray_main2_200</item>
+        <item name="color_button_pressed_background">@color/gray_main2_300</item>
+        <item name="color_button_disabled_background">@color/gray_200</item>
 
-        <item name="color_gradient_start">@color/m3_surface_container_low</item>
-        <item name="color_gradient_end">#FFFFFF</item>
+        <item name="color_gradient_start">@color/gray_main2_100</item>
+        <item name="color_gradient_end">@color/bc_white</item>
 
-        <item name="color_trust_background">@color/m3_surface_container_low</item>
-        <item name="color_trust_track">@color/m3_primary</item>
+        <item name="color_trust_background">@color/gray_main2_100</item>
+        <item name="color_trust_track">@color/blue_info_500</item>
 
-        <item name="color_bottom_sheet_handle">@color/m3_outline_variant</item>
-        <item name="color_bottom_sheet_background">@color/m3_surface_container_low</item>
-        <item name="color_bottom_sheet_disabled_menu">@color/m3_surface_container_low</item>
+        <item name="color_bottom_sheet_handle">@color/gray_main2_300</item>
+        <item name="color_bottom_sheet_background">@color/gray_100</item>
+
+        <item name="color_bottom_sheet_disabled_menu">@color/gray_200</item>
     </style>
 
-    <style name="Theme.LinphoneAmoled" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
-        <item name="android:windowActivityTransitions">true</item>
-        <item name="android:windowBackground">#000000</item>
-        <item name="android:statusBarColor">#000000</item>
-        <item name="android:navigationBarColor">#000000</item>
-        <item name="android:colorBackground">#000000</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="colorPrimary">#4C8DF6</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorPrimaryContainer">#0842A0</item>
-        <item name="colorOnPrimaryContainer">#D3E3FD</item>
-        <item name="colorSecondary">#7FCFFF</item>
-        <item name="colorOnSecondary">#003355</item>
-        <item name="colorSecondaryContainer">#004A77</item>
-        <item name="colorOnSecondaryContainer">#C2E7FF</item>
-        <item name="colorTertiary">#6DD58C</item>
-        <item name="colorOnTertiary">#00391C</item>
-        <item name="colorTertiaryContainer">#00522A</item>
-        <item name="colorOnTertiaryContainer">#C4EED0</item>
-        <item name="colorSurface">#000000</item>
-        <item name="colorOnSurface">#E3E3E3</item>
-        <item name="colorSurfaceVariant">#1E1F20</item>
-        <item name="colorOnSurfaceVariant">#C4C7C5</item>
-        <item name="colorOutline">#8E918F</item>
-        <item name="colorOutlineVariant">#444746</item>
-        <item name="colorError">#F2B8B5</item>
-        <item name="colorOnError">#601410</item>
-        <item name="colorSurfaceContainer">#0E1013</item>
-        <item name="colorSurfaceContainerLow">#0B0D0F</item>
-        <item name="colorSurfaceContainerLowest">#000000</item>
-        <item name="colorSurfaceContainerHigh">#14171A</item>
-        <item name="colorSurfaceContainerHighest">#1E2125</item>
-
-        <item name="color_main1_100">#0842A0</item>
-        <item name="color_main1_500">#4C8DF6</item>
-
-        <item name="color_main2_000">#000000</item>
-        <item name="color_main2_100">#0B0D0F</item>
-        <item name="color_main2_200">#14171A</item>
-        <item name="color_main2_300">#2A2E33</item>
-        <item name="color_main2_400">#8E918F</item>
-        <item name="color_main2_500">#C4C7C5</item>
-        <item name="color_main2_600">#E3E3E3</item>
-        <item name="color_main2_700">#F1F3F4</item>
-        <item name="color_main2_800">#FFFFFF</item>
-        <item name="color_main2_900">#FFFFFF</item>
-
-        <item name="color_grey_100">#000000</item>
-        <item name="color_grey_200">#0B0D0F</item>
-        <item name="color_grey_300">#444746</item>
-        <item name="color_grey_400">#8E918F</item>
-        <item name="color_grey_500">#C4C7C5</item>
-        <item name="color_grey_600">#E3E3E3</item>
-        <item name="color_grey_800">#F1F3F4</item>
-        <item name="color_grey_900">#FFFFFF</item>
-
-        <item name="color_danger_100">#601410</item>
-        <item name="color_danger_500">#F2B8B5</item>
-        <item name="color_danger_600">#F9DEDC</item>
-        <item name="color_danger_700">#FFDAD6</item>
-        <item name="color_danger_900">#F9DEDC</item>
-
-        <item name="color_success_100">#0D3B1E</item>
-        <item name="color_success_200">#1E6B3A</item>
-        <item name="color_success_500">#6DD58C</item>
-        <item name="color_success_700">#8CE0A4</item>
-        <item name="color_success_900">#C4EED0</item>
-
-        <item name="color_info_500">#7FCFFF</item>
-
-        <item name="color_warning_100">#3D2B00</item>
-        <item name="color_warning_600">#FFB95C</item>
-        <item name="color_warning_900">#FFDEA6</item>
-        <item name="color_plain_text_security_warning_600">#FFB95C</item>
-
-        <item name="color_offline_100">#2B2F33</item>
-        <item name="color_offline_900">#C4C7C5</item>
-
-        <item name="color_on_main">#FFFFFF</item>
-        <item name="color_background_contrast_in_dark_mode">#0E1013</item>
-        <item name="color_separator">#1F2326</item>
-        <item name="color_text">#E3E3E3</item>
-        <item name="color_hint_text">#9AA0A6</item>
-
-        <item name="color_text_field_background">#121417</item>
-        <item name="color_avatar_background">#0842A0</item>
-        <item name="color_avatar_text">#D3E3FD</item>
-
-        <item name="color_chat_bubble_incoming">#0E1013</item>
-        <item name="color_chat_bubble_outgoing">#0B2A5B</item>
-        <item name="color_chat_bubble_reply">#16191C</item>
-        <item name="color_chat_bubble_file">#121417</item>
-
-        <item name="color_message_text_field_background">#121417</item>
-        <item name="color_conversation_send_area_background">#000000</item>
-
-        <item name="color_button_background">#14171A</item>
-        <item name="color_button_pressed_background">#1E2125</item>
-        <item name="color_button_disabled_background">#0B0D0F</item>
-
-        <item name="color_gradient_start">#0B0D0F</item>
-        <item name="color_gradient_end">#000000</item>
-
-        <item name="color_trust_background">#0E1013</item>
-        <item name="color_trust_track">#7FCFFF</item>
-
-        <item name="color_bottom_sheet_handle">#8E918F</item>
-        <item name="color_bottom_sheet_background">#0B0D0F</item>
-        <item name="color_bottom_sheet_disabled_menu">#0B0D0F</item>
+    <style name="Theme.LinphoneTerracotta" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/terracotta_main_100</item>
+        <item name="color_main1_500">@color/terracotta_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/terracotta_main_100</item>
     </style>
 
-    <style name="Theme.LinphoneDynamic" parent="" />
+    <style name="Theme.LinphoneLavender" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/lavender_main_100</item>
+        <item name="color_main1_500">@color/lavender_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/lavender_main_100</item>
+    </style>
 
-    <style name="Theme.LinphoneTerracotta" parent="Theme.Linphone" />
-    <style name="Theme.LinphoneLavender" parent="Theme.Linphone" />
-    <style name="Theme.LinphoneHoney" parent="Theme.Linphone" />
-    <style name="Theme.LinphoneBurgundy" parent="Theme.Linphone" />
-    <style name="Theme.LinphoneMint" parent="Theme.Linphone" />
-    <style name="Theme.LinphoneCoral" parent="Theme.Linphone" />
-    <style name="Theme.LinphonePlum" parent="Theme.Linphone" />
-    <style name="Theme.LinphoneTitanium" parent="Theme.Linphone" />
-    <style name="Theme.LinphoneMineralBlue" parent="Theme.Linphone" />
+    <style name="Theme.LinphoneHoney" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/honey_main_100</item>
+        <item name="color_main1_500">@color/honey_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/honey_main_100</item>
+    </style>
 
-    <style name="Theme.LinphoneInCall" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+    <style name="Theme.LinphoneBurgundy" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/burgundy_main_100</item>
+        <item name="color_main1_500">@color/burgundy_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/burgundy_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallTerracotta" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphoneMint" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/mint_main_100</item>
+        <item name="color_main1_500">@color/mint_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/mint_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallLavender" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphoneCoral" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/coral_main_100</item>
+        <item name="color_main1_500">@color/coral_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/coral_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallHoney" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphonePlum" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/plum_main_100</item>
+        <item name="color_main1_500">@color/plum_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/plum_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallBurgundy" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphoneTitanium" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/titanium_main_100</item>
+        <item name="color_main1_500">@color/titanium_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/titanium_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallMint" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphoneMineralBlue" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/mineral_blue_main_100</item>
+        <item name="color_main1_500">@color/mineral_blue_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/mineral_blue_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallCoral" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphoneGray" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/theme_gray_main_100</item>
+        <item name="color_main1_500">@color/theme_gray_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/theme_gray_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallPlum" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphoneBlue" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/theme_blue_main_100</item>
+        <item name="color_main1_500">@color/theme_blue_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/theme_blue_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallTitanium" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <style name="Theme.LinphoneRed" parent="Theme.Linphone">
+        <item name="color_main1_100">@color/theme_red_main_100</item>
+        <item name="color_main1_500">@color/theme_red_main_500</item>
+        <item name="color_chat_bubble_outgoing">@color/theme_red_main_100</item>
     </style>
-    <style name="Theme.LinphoneInCallMineralBlue" parent="Theme.LinphoneAmoled">
-        <item name="android:windowBackground">@color/call_background</item>
-        <item name="android:statusBarColor">@color/call_background</item>
-        <item name="android:navigationBarColor">@color/call_background</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
-        <item name="colorSurface">@color/call_surface</item>
-        <item name="colorSurfaceContainerLow">@color/call_surface</item>
-        <item name="colorSurfaceContainer">@color/call_surface</item>
-        <item name="colorSurfaceContainerHigh">@color/call_surface_high</item>
-        <item name="color_main2_000">@color/call_background</item>
-        <item name="color_main2_100">@color/call_surface</item>
-        <item name="color_main2_200">@color/call_surface_high</item>
-        <item name="color_main2_500">@color/call_text_secondary</item>
-        <item name="color_main2_600">@color/bc_white</item>
-        <item name="color_main2_700">@color/bc_white</item>
-        <item name="color_main2_800">@color/bc_white</item>
-        <item name="color_main2_900">@color/bc_white</item>
-        <item name="color_grey_100">@color/call_background</item>
-        <item name="color_grey_200">@color/call_surface</item>
-        <item name="color_grey_400">@color/call_text_secondary</item>
-        <item name="color_grey_500">@color/call_text_secondary</item>
-        <item name="color_grey_600">@color/bc_white</item>
-        <item name="color_background_contrast_in_dark_mode">@color/call_background</item>
-        <item name="color_bottom_sheet_background">@color/call_surface</item>
-        <item name="color_bottom_sheet_handle">@color/call_surface_high</item>
+
+    <!-- In-call application theme. -->
+    <style name="Theme.LinphoneInCall" parent="Theme.Linphone">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallTerracotta" parent="Theme.LinphoneTerracotta">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallLavender" parent="Theme.LinphoneLavender">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallHoney" parent="Theme.LinphoneHoney">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallBurgundy" parent="Theme.LinphoneBurgundy">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallMint" parent="Theme.LinphoneMint">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallCoral" parent="Theme.LinphoneCoral">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallPlum" parent="Theme.LinphonePlum">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallTitanium" parent="Theme.LinphoneTitanium">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallMineralBlue" parent="Theme.LinphoneMineralBlue">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallGray" parent="Theme.LinphoneGray">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallBlue" parent="Theme.LinphoneBlue">
+        <item name="android:windowBackground">@color/gray_600</item>
+    </style>
+
+    <style name="Theme.LinphoneInCallRed" parent="Theme.LinphoneRed">
+        <item name="android:windowBackground">@color/gray_600</item>
     </style>
 
     <style name="Theme.LinphoneDialog" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:statusBarColor">@color/transparent_color</item>
+        <item name="android:statusBarColor">@color/gray_600</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:windowActivityTransitions">true</item>
         <item name="android:windowAnimationStyle">@null</item>
         <item name="android:windowBackground">@color/transparent_color</item>
-    </style>
-    <style name="Theme.LinphoneAmoledSurface" parent="">
-        <item name="android:windowBackground">#000000</item>
-        <item name="android:statusBarColor">#000000</item>
-        <item name="android:navigationBarColor">#000000</item>
-        <item name="android:colorBackground">#000000</item>
-        <item name="colorSurface">#000000</item>
-        <item name="color_main2_000">#000000</item>
-        <item name="color_grey_100">#000000</item>
-        <item name="color_background_contrast_in_dark_mode">#0E1013</item>
-        <item name="colorSurfaceContainer">#0E1013</item>
-        <item name="colorSurfaceContainerLow">#0B0D0F</item>
-        <item name="colorSurfaceContainerLowest">#000000</item>
-        <item name="colorSurfaceContainerHigh">#14171A</item>
-        <item name="colorSurfaceContainerHighest">#1E2125</item>
-        <item name="color_main2_100">#0B0D0F</item>
-        <item name="color_main2_200">#14171A</item>
-        <item name="color_separator">#1F2326</item>
-        <item name="color_text_field_background">#121417</item>
-        <item name="color_message_text_field_background">#121417</item>
-        <item name="color_conversation_send_area_background">#000000</item>
-        <item name="color_chat_bubble_incoming">#0E1013</item>
-        <item name="color_chat_bubble_outgoing">#0B2A5B</item>
-        <item name="color_bottom_sheet_background">#0B0D0F</item>
-        <item name="color_button_background">#14171A</item>
-        <item name="color_button_pressed_background">#1E2125</item>
     </style>
 </resources>

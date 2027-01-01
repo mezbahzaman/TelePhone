@@ -18,7 +18,7 @@
         android:id="@+id/constraint_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/call_background">
+        android:background="@color/gray_900">
 
         <include
             android:id="@+id/avatar"

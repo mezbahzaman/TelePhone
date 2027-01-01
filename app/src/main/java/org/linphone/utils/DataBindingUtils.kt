@@ -69,7 +69,7 @@ import org.linphone.R
 import org.linphone.contacts.AbstractAvatarModel
 import org.linphone.core.ConsolidatedPresence
 import org.linphone.core.tools.Log
-import org.linphone.ui.GoogleSansFont
+import org.linphone.ui.NotoSansFont
 import org.linphone.ui.call.conference.model.ConferenceParticipantDeviceModel
 import org.linphone.ui.call.view.VuMeterView
 import org.linphone.ui.call.view.RoundCornersTextureView
@@ -261,7 +261,7 @@ fun AppCompatTextView.setDrawableTint(@ColorInt color: Int) {
 
 @UiThread
 @BindingAdapter("textFont")
-fun AppCompatTextView.font(type: GoogleSansFont) {
+fun AppCompatTextView.font(type: NotoSansFont) {
     try {
         typeface = ResourcesCompat.getFont(context, type.fontRes)
     } catch (e: Exception) {
@@ -596,7 +596,7 @@ fun RoundCornersTextureView.setRoundCornersRadius(radius: Float) {
 fun setInputTypeAndFont(editText: EditText, type: Int) {
     editText.inputType = type
     // Typeface must be set again...
-    editText.typeface = ResourcesCompat.getFont(editText.context, R.font.google_sans)
+    editText.typeface = ResourcesCompat.getFont(editText.context, R.font.noto_sans)
 }
 
 @BindingAdapter("focusNextOnInput")

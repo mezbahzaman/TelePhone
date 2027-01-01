@@ -127,14 +127,12 @@ object GoogleDialerAccounts {
             currentIds.add(handleId)
             val handle = PhoneAccountHandle(component, handleId)
             val label = labelFor(account)
-            val address = identity.asStringUriOnly().toUri()
+            // Keep the Google Dialer entry minimal: only the account display name and app icon.
+            // Address, subscription address and short description expose the SIP URI there.
             val phoneAccount = PhoneAccount.builder(handle, label)
-                .setAddress(address)
-                .setSubscriptionAddress(address)
-                .setIcon(Icon.createWithResource(context, R.drawable.linphone_notification))
+                .setIcon(Icon.createWithResource(context, R.drawable.ic_calling_account))
                 .setCapabilities(PhoneAccount.CAPABILITY_CALL_PROVIDER)
                 .setHighlightColor(context.getColor(R.color.main1_500))
-                .setShortDescription(label)
                 .setSupportedUriSchemes(listOf(PhoneAccount.SCHEME_TEL, PhoneAccount.SCHEME_SIP))
                 .build()
             try {
@@ -404,15 +402,12 @@ object GoogleDialerAccounts {
     @AnyThread
     private fun labelFor(account: Account): String {
         val identity = account.params.identityAddress
-        val display = identity?.displayName
-        if (!display.isNullOrBlank()) return display
-        val user = identity?.username
-        val domain = identity?.domain
-        return if (!user.isNullOrBlank() && !domain.isNullOrBlank()) {
-            "$user@$domain"
-        } else {
-            identity?.asStringUriOnly() ?: "SIP"
-        }
+        // Prefer the account display name and never fall back to the full SIP URI.
+        val display = identity?.displayName?.trim().orEmpty()
+        if (display.isNotEmpty()) return display
+        val username = identity?.username?.trim().orEmpty()
+        if (username.isNotEmpty()) return username
+        return coreContext.context.getString(R.string.app_name)
     }
 
     private fun telecomManager(context: Context): TelecomManager? {

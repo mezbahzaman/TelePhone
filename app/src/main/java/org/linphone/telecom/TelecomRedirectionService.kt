@@ -142,17 +142,10 @@ class TelecomRedirectionService : CallRedirectionService() {
             context.packageName
         )
 
-        val identity = coreContext.core.defaultAccount?.params?.identityAddress?.asStringUriOnly()
-            ?: coreContext.core.createPrimaryContactParsed()?.asStringUriOnly()
-            ?: "sip:linphone.android@sip.linphone.org"
-
-        val address = identity.toUri()
         val account = PhoneAccount.builder(accountHandle, context.getString(R.string.app_name))
-            .setAddress(address)
-            .setIcon(Icon.createWithResource(context, R.drawable.linphone_notification))
+            .setIcon(Icon.createWithResource(context, R.drawable.ic_calling_account))
             .setCapabilities(PhoneAccount.CAPABILITY_CONNECTION_MANAGER)
             .setHighlightColor(context.getColor(R.color.main1_500))
-            .setShortDescription(context.getString(R.string.app_name))
             .setSupportedUriSchemes(listOf(PhoneAccount.SCHEME_SIP))
             .build()
         

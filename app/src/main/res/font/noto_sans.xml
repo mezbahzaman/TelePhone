@@ -2,7 +2,5 @@
 <font-family xmlns:android="http://schemas.android.com/apk/res/android">
     <font
         android:fontStyle="normal"
-        android:fontWeight="300"
-        android:font="@font/google_sans_variable"
-        android:fontVariationSettings="'wght' 300" />
+        android:font="@font/noto_sans_regular" />
 </font-family>

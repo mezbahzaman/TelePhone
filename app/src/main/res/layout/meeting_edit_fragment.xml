@@ -192,7 +192,7 @@
                             android:paddingStart="20dp"
                             android:paddingEnd="20dp"
                             android:textSize="14sp"
-                            android:textColor="?attr/color_main2_600"
+                            android:textColor="@color/gray_main2_600"
                             android:gravity="center_vertical"
                             android:overlapAnchor="false"
                             android:dropDownVerticalOffset="25dp"

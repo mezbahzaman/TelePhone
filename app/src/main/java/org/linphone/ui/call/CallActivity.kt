@@ -114,8 +114,23 @@ class CallActivity : GenericActivity() {
     }
 
     override fun getTheme(): Resources.Theme {
+        val mainColor = corePreferences.themeMainColor
         val theme = super.getTheme()
-        theme.applyStyle(R.style.Theme_LinphoneInCall, true)
+        when (mainColor) {
+            "terracotta" -> theme.applyStyle(R.style.Theme_LinphoneInCallTerracotta, true)
+            "lavender" -> theme.applyStyle(R.style.Theme_LinphoneInCallLavender, true)
+            "honey" -> theme.applyStyle(R.style.Theme_LinphoneInCallHoney, true)
+            "burgundy" -> theme.applyStyle(R.style.Theme_LinphoneInCallBurgundy, true)
+            "mint" -> theme.applyStyle(R.style.Theme_LinphoneInCallMint, true)
+            "coral" -> theme.applyStyle(R.style.Theme_LinphoneInCallCoral, true)
+            "plum" -> theme.applyStyle(R.style.Theme_LinphoneInCallPlum, true)
+            "titanium" -> theme.applyStyle(R.style.Theme_LinphoneInCallTitanium, true)
+            "mineral_blue" -> theme.applyStyle(R.style.Theme_LinphoneInCallMineralBlue, true)
+            "gray" -> theme.applyStyle(R.style.Theme_LinphoneInCallGray, true)
+            "blue" -> theme.applyStyle(R.style.Theme_LinphoneInCallBlue, true)
+            "red" -> theme.applyStyle(R.style.Theme_LinphoneInCallRed, true)
+            else -> theme.applyStyle(R.style.Theme_LinphoneInCall, true)
+        }
         return theme
     }
 

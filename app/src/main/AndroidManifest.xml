@@ -81,7 +81,6 @@
 
         <activity
             android:name=".ui.main.MainActivity"
-            android:theme="@style/AppSplashScreenTheme"
             android:windowSoftInputMode="adjustResize"
             android:exported="true"
             android:launchMode="singleTask">

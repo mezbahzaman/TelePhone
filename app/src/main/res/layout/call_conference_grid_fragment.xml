@@ -17,7 +17,7 @@
         android:id="@+id/constraint_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/call_background">
+        android:background="@color/gray_900">
 
         <org.linphone.ui.call.conference.view.GridBoxLayout
             android:id="@+id/grid_box_layout"

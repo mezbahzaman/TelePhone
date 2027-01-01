@@ -25,7 +25,6 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.ViewGroup
@@ -54,23 +53,25 @@ open class GenericActivity : AppCompatActivity() {
 
     private lateinit var toastsArea: ViewGroup
 
-    private var appliedThemeKey: String = ""
+    private var mainColor: String = "orange"
 
     override fun getTheme(): Resources.Theme {
+        mainColor = corePreferences.themeMainColor
         val theme = super.theme
-        val themeMode = corePreferences.darkMode
-        val dynamicColor = corePreferences.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        appliedThemeKey = "$themeMode-$dynamicColor"
-        if (themeMode == 2) {
-            theme.applyStyle(R.style.Theme_LinphoneAmoled, true)
-        } else {
-            theme.applyStyle(R.style.Theme_Linphone, true)
-        }
-        if (dynamicColor) {
-            theme.applyStyle(R.style.Theme_LinphoneDynamic, true)
-            if (themeMode == 2) {
-                theme.applyStyle(R.style.Theme_LinphoneAmoledSurface, true)
-            }
+        when (mainColor) {
+            "terracotta" -> theme.applyStyle(R.style.Theme_LinphoneTerracotta, true)
+            "lavender" -> theme.applyStyle(R.style.Theme_LinphoneLavender, true)
+            "honey" -> theme.applyStyle(R.style.Theme_LinphoneHoney, true)
+            "burgundy" -> theme.applyStyle(R.style.Theme_LinphoneBurgundy, true)
+            "mint" -> theme.applyStyle(R.style.Theme_LinphoneMint, true)
+            "coral" -> theme.applyStyle(R.style.Theme_LinphoneCoral, true)
+            "plum" -> theme.applyStyle(R.style.Theme_LinphonePlum, true)
+            "titanium" -> theme.applyStyle(R.style.Theme_LinphoneTitanium, true)
+            "mineral_blue" -> theme.applyStyle(R.style.Theme_LinphoneMineralBlue, true)
+            "gray" -> theme.applyStyle(R.style.Theme_LinphoneGray, true)
+            "blue" -> theme.applyStyle(R.style.Theme_LinphoneBlue, true)
+            "red" -> theme.applyStyle(R.style.Theme_LinphoneRed, true)
+            else -> theme.applyStyle(R.style.Theme_Linphone, true)
         }
         return theme
     }
@@ -82,11 +83,11 @@ open class GenericActivity : AppCompatActivity() {
         val nightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         val darkModeEnabled = corePreferences.darkMode
         Log.i(
-            "$TAG Theme selected in config file is [${when (darkModeEnabled) { -1 -> "auto"; 0 -> "light"; 2 -> "amoled"; else -> "dark" }}]"
+            "$TAG Theme selected in config file is [${if (darkModeEnabled == -1) "auto" else if (darkModeEnabled == 0) "light" else "dark"}]"
         )
         when (nightMode) {
             Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_UNDEFINED -> {
-                if (darkModeEnabled == 1 || darkModeEnabled == 2) {
+                if (darkModeEnabled == 1) {
                     Compatibility.forceDarkMode(this)
                 }
             }
@@ -101,11 +102,8 @@ open class GenericActivity : AppCompatActivity() {
     }
 
     protected fun checkMainColorTheme() {
-        val themeMode = corePreferences.darkMode
-        val dynamicColor = corePreferences.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        val key = "$themeMode-$dynamicColor"
-        if (appliedThemeKey != key) {
-            Log.i("$TAG Theme setting has changed, re-creating activity")
+        if (mainColor != corePreferences.themeMainColor) {
+            Log.i("$TAG Main color setting has changed, re-creating activity")
             recreate()
         }
     }

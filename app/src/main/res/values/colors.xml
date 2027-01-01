@@ -3,125 +3,105 @@
     <color name="transparent_color">#00000000</color>
     <color name="bc_black">#000000</color>
     <color name="bc_white">#FFFFFF</color>
-    <color name="dialog_background">#80000000</color>
-    <color name="shadow">#14000000</color>
+    <color name="dialog_background">#99000000</color><!-- 60% opacity -->
+    <color name="shadow">#10000000</color>
     <color name="vu_meter">#3CFFFFFF</color>
 
-    <color name="background_color_dark_mode">#131314</color>
-    <color name="background_color_alt_dark_mode">#1E1F20</color>
+    <color name="background_color_dark_mode">#191919</color>
+    <color name="background_color_alt_dark_mode">#303030</color>
 
-    <!-- Pixel / Material 3 brand colors -->
-    <color name="m3_primary">#0B57D0</color>
-    <color name="m3_on_primary">#FFFFFF</color>
-    <color name="m3_primary_container">#D3E3FD</color>
-    <color name="m3_on_primary_container">#041E49</color>
-    <color name="m3_secondary">#00639B</color>
-    <color name="m3_on_secondary">#FFFFFF</color>
-    <color name="m3_secondary_container">#C2E7FF</color>
-    <color name="m3_on_secondary_container">#001D35</color>
-    <color name="m3_tertiary">#146C2E</color>
-    <color name="m3_on_tertiary">#FFFFFF</color>
-    <color name="m3_tertiary_container">#C4EED0</color>
-    <color name="m3_on_tertiary_container">#072711</color>
-    <color name="m3_surface">#F8F9FA</color>
-    <color name="m3_surface_bright">#FFFFFF</color>
-    <color name="m3_surface_container_lowest">#FFFFFF</color>
-    <color name="m3_surface_container_low">#F1F4F9</color>
-    <color name="m3_surface_container">#E9EEF6</color>
-    <color name="m3_surface_container_high">#DFE5EE</color>
-    <color name="m3_surface_container_highest">#D4DBE5</color>
-    <color name="m3_on_surface">#1F1F1F</color>
-    <color name="m3_on_surface_variant">#444746</color>
-    <color name="m3_outline">#747775</color>
-    <color name="m3_outline_variant">#C4C7C5</color>
-    <color name="m3_error">#B3261E</color>
-    <color name="m3_on_error">#FFFFFF</color>
-    <color name="m3_error_container">#F9DEDC</color>
-    <color name="m3_on_error_container">#410E0B</color>
-    <color name="m3_inverse_surface">#2F3033</color>
-    <color name="m3_inverse_on_surface">#F1F0F4</color>
-    <color name="m3_scrim">#000000</color>
+    <color name="orange_main_100">#FFEACB</color>
+    <color name="orange_main_500">#FF5E00</color>
 
-    <!-- Legacy names kept for resource compatibility, remapped to the Pixel palette -->
-    <color name="orange_main_100">@color/m3_primary_container</color>
-    <color name="orange_main_500">@color/m3_primary</color>
+    <color name="gray_main2_100">#EEF6F8</color>
+    <color name="gray_main2_200">#DFECF2</color>
+    <color name="gray_main2_300">#C0D1D9</color>
+    <color name="gray_main2_400">#9AABB5</color>
+    <color name="gray_main2_500">#6C7A87</color>
+    <color name="gray_main2_600">#4E6074</color>
+    <color name="gray_main2_700">#364860</color>
+    <color name="gray_main2_800">#22334D</color>
+    <color name="gray_main2_900">#37475A</color>
 
-    <color name="gray_main2_100">#F1F4F9</color>
-    <color name="gray_main2_200">#E9EEF6</color>
-    <color name="gray_main2_300">#C4C7C5</color>
-    <color name="gray_main2_400">#747775</color>
-    <color name="gray_main2_500">#444746</color>
-    <color name="gray_main2_600">#1F1F1F</color>
-    <color name="gray_main2_700">#1B1B1F</color>
-    <color name="gray_main2_800">#141518</color>
-    <color name="gray_main2_900">#000000</color>
+    <color name="gray_100">#F9F9F9</color>
+    <color name="gray_200">#EDEDED</color>
+    <color name="gray_200_night">#1F1F1F</color>
+    <color name="gray_300">#C9C9C9</color>
+    <color name="gray_300_alpha_40">#66C9C9C9</color>
+    <color name="gray_400">#949494</color>
+    <color name="gray_500">#4E4E4E</color>
+    <color name="gray_600">#2E3030</color>
+    <color name="gray_700">#383939</color>
+    <color name="gray_800">#0F0F0F</color>
+    <color name="gray_900">#070707</color>
 
-    <color name="gray_100">#F0F4F9</color>
-    <color name="gray_200">#E1E6EE</color>
-    <color name="gray_200_night">#1B1D1F</color>
-    <color name="gray_300">#C4C7C5</color>
-    <color name="gray_300_alpha_40">#66C4C7C5</color>
-    <color name="gray_400">#8E918F</color>
-    <color name="gray_500">#5F6368</color>
-    <color name="gray_600">#2E3033</color>
-    <color name="gray_700">#242628</color>
-    <color name="gray_800">#141518</color>
-    <color name="gray_900">#0B0C0E</color>
-    <color name="call_background">#0B0C0E</color>
-    <color name="call_surface">#1B1D1F</color>
-    <color name="call_surface_high">#2A2D30</color>
-    <color name="call_text_secondary">#C4C7C5</color>
+    <color name="red_danger_100">#FBE9E9</color>
+    <color name="red_danger_500">#DD5F5F</color>
+    <color name="red_danger_500_night">#E17474</color>
+    <color name="red_danger_600">#B03A3A</color>
+    <color name="red_danger_700">#9E3548</color>
+    <color name="red_danger_700_night">#B13B51</color>
+    <color name="red_danger_900">#723333</color>
+    <color name="red_danger_900_night">#843B3B</color>
 
-    <color name="red_danger_100">#F9DEDC</color>
-    <color name="red_danger_500">#D93025</color>
-    <color name="red_danger_500_night">#F28B82</color>
-    <color name="red_danger_600">#B3261E</color>
-    <color name="red_danger_700">#8C1D18</color>
-    <color name="red_danger_700_night">#E06C64</color>
-    <color name="red_danger_900">#410E0B</color>
-    <color name="red_danger_900_night">#601410</color>
+    <color name="green_success_100">#E4F4EC</color>
+    <color name="green_success_200">#ACF5C1</color>
+    <color name="green_success_200_night">#0D6A27</color>
+    <color name="green_success_500">#4FAE80</color>
+    <color name="green_success_500_night">#60B78D</color>
+    <color name="green_success_700">#377D71</color>
+    <color name="green_success_700_night">#3F8F81</color>
+    <color name="green_success_900">#2A7050</color>
 
-    <color name="green_success_100">#C4EED0</color>
-    <color name="green_success_200">#A8E6BC</color>
-    <color name="green_success_200_night">#1E6B3A</color>
-    <color name="green_success_500">#146C2E</color>
-    <color name="green_success_500_night">#6DD58C</color>
-    <color name="green_success_700">#0F5223</color>
-    <color name="green_success_700_night">#8CE0A4</color>
-    <color name="green_success_900">#072711</color>
+    <color name="blue_info_500">#4AA8FF</color>
+    <color name="blue_info_500_night">#64B4FF</color>
 
-    <color name="blue_info_500">#00639B</color>
-    <color name="blue_info_500_night">#7FCFFF</color>
+    <color name="orange_plain_text_security_warning_600">#AF9308</color>
+    <color name="orange_warning_100">#F8F1D4</color>
+    <color name="orange_warning_100_night">#d6aa28</color>
+    <color name="orange_warning_600">#DBB820</color>
+    <color name="orange_warning_600_night">#E1C133</color>
+    <color name="orange_warning_900">#776208</color>
 
-    <color name="orange_plain_text_security_warning_600">#8A5A00</color>
-    <color name="orange_warning_100">#FFDEA6</color>
-    <color name="orange_warning_100_night">#FFDEA6</color>
-    <color name="orange_warning_600">#8A5A00</color>
-    <color name="orange_warning_600_night">#FFB95C</color>
-    <color name="orange_warning_900">#3D2B00</color>
-
-    <color name="gray_offline_100">#E3E6EA</color>
-    <color name="gray_offline_900">#444746</color>
+    <color name="gray_offline_100">#E9EDF1</color>
+    <color name="gray_offline_900">#37475A</color>
 
     <color name="gradient_progress">#80FFFFFF</color>
 
-    <!-- Legacy palette aliases (all remapped to Pixel blue tonal values) -->
-    <color name="terracotta_main_100">@color/m3_primary_container</color>
-    <color name="terracotta_main_500">@color/m3_primary</color>
-    <color name="lavender_main_100">@color/m3_secondary_container</color>
-    <color name="lavender_main_500">@color/m3_secondary</color>
-    <color name="honey_main_100">@color/m3_primary_container</color>
-    <color name="honey_main_500">@color/m3_primary</color>
-    <color name="burgundy_main_100">@color/m3_error_container</color>
-    <color name="burgundy_main_500">@color/m3_error</color>
-    <color name="mint_main_100">@color/m3_tertiary_container</color>
-    <color name="mint_main_500">@color/m3_tertiary</color>
-    <color name="coral_main_100">@color/m3_primary_container</color>
-    <color name="coral_main_500">@color/m3_primary</color>
-    <color name="plum_main_100">@color/m3_secondary_container</color>
-    <color name="plum_main_500">@color/m3_secondary</color>
-    <color name="titanium_main_100">@color/m3_surface_container</color>
-    <color name="titanium_main_500">@color/m3_on_surface_variant</color>
-    <color name="mineral_blue_main_100">@color/m3_primary_container</color>
-    <color name="mineral_blue_main_500">@color/m3_secondary</color>
+    <color name="terracotta_main_100">#F2D2C7</color>
+    <color name="terracotta_main_500">#C86B45</color>
+
+    <color name="lavender_main_100">#E9E7F2</color>
+    <color name="lavender_main_500">#7F79B5</color>
+
+    <color name="honey_main_100">#FBFCE9</color>
+    <color name="honey_main_500">#D9A441</color>
+
+    <color name="burgundy_main_100">#F6BBC3</color>
+    <color name="burgundy_main_500">#7A1E39</color>
+
+    <color name="mint_main_100">#DEF2E8</color>
+    <color name="mint_main_500">#7AC9A1</color>
+
+    <color name="coral_main_100">#FFD3D6</color>
+    <color name="coral_main_500">#F26B5E</color>
+
+    <color name="plum_main_100">#DBBED9</color>
+    <color name="plum_main_500">#9B4F96</color>
+
+    <color name="titanium_main_100">#D9D9D9</color>
+    <color name="titanium_main_500">#8A939B</color>
+
+    <color name="mineral_blue_main_100">#C5E0F3</color>
+    <color name="mineral_blue_main_500">#669ED7</color>
+
+    <color name="theme_gray_main_100">#E4E7EB</color>
+    <color name="theme_gray_main_500">#5F6B7A</color>
+
+    <color name="theme_blue_main_100">#D6E4FF</color>
+    <color name="theme_blue_main_500">#2F6FED</color>
+
+    <color name="theme_red_main_100">#FAD9DC</color>
+    <color name="theme_red_main_500">#D93B48</color>
+
 </resources>

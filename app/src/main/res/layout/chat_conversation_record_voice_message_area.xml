@@ -96,7 +96,7 @@
             android:visibility="@{viewModel.isVoiceRecordingInProgress ? View.VISIBLE : View.GONE}"
             android:drawableStart="@drawable/record_fill"
             android:drawablePadding="8dp"
-            app:drawableTint="@color/danger_500"
+            app:drawableTint="@color/red_danger_500"
             app:layout_constraintBottom_toBottomOf="@id/voice_record_progress"
             app:layout_constraintEnd_toEndOf="@id/voice_record_progress"
             app:layout_constraintTop_toTopOf="@id/voice_record_progress"/>

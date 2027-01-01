@@ -84,7 +84,7 @@
                         android:layout_marginTop="10dp"
                         android:text="@string/contacts_list_favourites_title"
                         android:drawableEnd="@{viewModel.showFavourites ? @drawable/caret_up : @drawable/caret_down, default=@drawable/caret_up}"
-                        android:drawableTint="?attr/color_main2_600"/>
+                        android:drawableTint="@color/gray_main2_600"/>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/favourites_contacts_list"

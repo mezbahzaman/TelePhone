@@ -102,7 +102,7 @@ class SettingsFragment : GenericMainFragment() {
 
             when (value) {
                 0 -> Compatibility.forceLightMode(requireContext())
-                1, 2 -> Compatibility.forceDarkMode(requireContext())
+                1 -> Compatibility.forceDarkMode(requireContext())
                 else -> Compatibility.setAutoLightDarkMode(requireContext())
             }
             viewModel.setTheme(value)
@@ -114,13 +114,13 @@ class SettingsFragment : GenericMainFragment() {
 
     private val colorListener = object : AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+            if (position !in viewModel.availableColorsValues.indices) return
             val label = viewModel.availableColorsNames[position]
             val value = viewModel.availableColorsValues[position]
-            Log.i("$TAG Selected color is now [$label] ($value)")
             // Be careful not to create an infinite loop
             if (value != viewModel.color.value.orEmpty()) {
+                Log.i("$TAG Selected color is now [$label] ($value)")
                 viewModel.setColor(value)
-                requireActivity().recreate()
             }
         }
 
@@ -311,16 +311,6 @@ class SettingsFragment : GenericMainFragment() {
                 viewModel.availableThemesValues.indexOf(theme)
             )
             binding.userInterfaceSettings.themeSpinner.onItemSelectedListener = themeListener
-        }
-
-        // Dynamic color (Android 12+)
-        viewModel.dynamicColor.observe(viewLifecycleOwner) { enabled ->
-            binding.userInterfaceSettings.dynamicColorSwitch.isChecked = enabled
-        }
-        binding.userInterfaceSettings.dynamicColorSwitch.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked != (viewModel.dynamicColor.value == true)) {
-                viewModel.setDynamicColor(isChecked)
-            }
         }
 
         // Choose main color

@@ -491,7 +491,7 @@
                             android:layout_marginStart="5dp"
                             android:layout_marginEnd="5dp"
                             android:text="@{String.valueOf(viewModel.trustedDevicesPercentage) + `%`, default=`20%`}"
-                            android:textColor="@{viewModel.trustedDevicesPercentage > 15 ? @color/bc_white : @color/danger_500, default=@color/bc_white}"
+                            android:textColor="@{viewModel.trustedDevicesPercentage > 15 ? @color/bc_white : @color/red_danger_500_night, default=@color/bc_white}"
                             android:textSize="12sp"
                             android:visibility="@{viewModel.showContactTrustAndDevices ? (viewModel.expandDevicesTrust &amp;&amp; viewModel.devices.size() > 0 ? View.VISIBLE : View.GONE) : View.GONE, default=gone}"
                             app:layout_constraintStart_toStartOf="@id/trusted_devices_progress_label_anchor"

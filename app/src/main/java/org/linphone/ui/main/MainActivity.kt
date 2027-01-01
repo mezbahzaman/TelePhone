@@ -32,7 +32,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.Gravity
-import android.view.ViewTreeObserver
 import android.view.WindowManager
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -41,7 +40,6 @@ import androidx.annotation.UiThread
 import androidx.car.app.connection.CarConnection
 import androidx.core.app.ActivityCompat
 import androidx.core.os.bundleOf
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -175,10 +173,19 @@ class MainActivity : GenericActivity() {
 
     @SuppressLint("InlinedApi")
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Must be done before the setContentView
-        installSplashScreen()
-
-        enableEdgeToEdge()
+        val sw600dpLand = resources.configuration.smallestScreenWidthDp >= 600 &&
+                resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        if (sw600dpLand) {
+            // Do not force white icons in status bar as it will use the app's background color depending on device light/dark theme
+            Log.i("$TAG Device is in sw600dp-land configuration")
+            enableEdgeToEdge()
+        } else {
+            enableEdgeToEdge(
+                statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) {
+                    true // Force dark mode to always have white icons in status bar, black over orange isn't looking great
+                }
+            )
+        }
 
         super.onCreate(savedInstanceState)
 
@@ -317,23 +324,6 @@ class MainActivity : GenericActivity() {
             }
         }
 
-        // Wait for latest visited fragment to be displayed before hiding the splashscreen
-        binding.root.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
-            override fun onPreDraw(): Boolean {
-                return if (navigatedToDefaultFragment) {
-                    Log.i("$TAG Report UI has been fully drawn (TTFD)")
-                    try {
-                        reportFullyDrawn()
-                    } catch (se: SecurityException) {
-                        Log.e("$TAG Security exception when doing reportFullyDrawn(): $se")
-                    }
-                    binding.root.viewTreeObserver.removeOnPreDrawListener(this)
-                    true
-                } else {
-                    false
-                }
-            }
-        })
         coreContext.bearerAuthenticationRequestedEvent.observe(this) {
             it.consume { pair ->
                 val serverUrl = pair.first
