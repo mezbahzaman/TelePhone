@@ -7,8 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (for example v6.3.0.1). Used when not triggered by a tag."
+        description: "Release tag (for example v6.3.2). Used when not triggered by a tag."
         required: false
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        description: "Release tag to build and publish"
+        required: true
         type: string
 
 permissions:
@@ -35,10 +41,17 @@ jobs:
           elif [ -n "${{ inputs.tag }}" ]; then
             TAG="${{ inputs.tag }}"
           else
-            TAG="v6.3.1"
+            VERSION=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts | head -n 1)
+            TAG="v${VERSION}"
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "Releasing ${TAG}"
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "Checking out tag ${TAG}"
+            git checkout "${TAG}"
+          else
+            echo "Tag ${TAG} does not exist yet; building current checkout"
+          fi
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -127,15 +140,15 @@ jobs:
           name: TelePhone ${{ steps.release_tag.outputs.tag }}
           generate_release_notes: true
           body: |
-            TelePhone (Linphone Android fork) returns to the familiar default Linphone UI/UX with a modern centered adaptive launcher icon and improved Google Dialer integration.
+            TelePhone keeps the familiar default Linphone UI/UX while adding fork-specific branding, appearance options, an in-app update checker and Google Dialer calling-account integration.
 
             ## Highlights
-            - Default Linphone interface restored (no Material 3 redesign)
-            - Custom splash screen removed
-            - New centered, color-bleeding adaptive launcher icon with monochrome themed-icon support
-            - Google Dialer calling accounts show only the account display name and app icon, without exposing the SIP address
-            - Main color selector available in User interface settings with Gray, Blue and Red added alongside the existing colors
-            - Appearance changes are saved before the activity recreates, avoiding spinner/theme loops
+            - TelePhone app name and fork branding throughout the interface and notifications
+            - Default Linphone interface with theme and main-color selectors in User interface settings
+            - App-wide font selector (Noto Sans, Google Sans, Lato, Linotte, Roboto, Inter, Poppins, Montserrat, Open Sans)
+            - In-app update checker on launch and manual update check in Settings, with Update now / Remind me later / Never ask again
+            - Rounded, medium-sized TelePhone calling-account icon for Google Dialer
+            - Daily automatic upstream sync workflow that rebuilds and publishes a release when upstream or the fork changes
 
             ## Downloads
             - `${{ env.APK_ASSET }}` — signed, installable release APK

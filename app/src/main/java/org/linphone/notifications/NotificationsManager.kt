@@ -1040,7 +1040,7 @@ class NotificationsManager
                 )!!
             }
             val builder = NotificationCompat.Builder(context, channelId)
-                .setSmallIcon(R.drawable.linphone_notification)
+                .setSmallIcon(R.drawable.ic_telephone_brand)
                 .setAutoCancel(false)
                 .setOngoing(true)
                 .setCategory(NotificationCompat.CATEGORY_SERVICE)
@@ -1297,7 +1297,7 @@ class NotificationsManager
             )
                 .setContentTitle(context.getString(R.string.notification_account_registration_error_title, identity))
                 .setContentText(context.getString(R.string.notification_account_registration_error_message))
-                .setSmallIcon(R.drawable.linphone_notification)
+                .setSmallIcon(R.drawable.ic_telephone_brand)
                 .setAutoCancel(false)
                 .setOngoing(true)
                 .setCategory(NotificationCompat.CATEGORY_ERROR)
@@ -1929,7 +1929,7 @@ class NotificationsManager
             }
 
             val builder = NotificationCompat.Builder(context, channelId)
-                .setSmallIcon(R.drawable.linphone_notification)
+                .setSmallIcon(R.drawable.ic_telephone_brand)
                 .setContentText(AppUtils.getString(R.string.notification_keep_app_alive_description))
                 .setSubText(AppUtils.getString(R.string.notification_keep_app_alive_message))
                 .setAutoCancel(false)
@@ -2183,7 +2183,7 @@ class NotificationsManager
             setColor(context.resources.getColor(R.color.gray_600, context.theme))
             setColorized(true)
             setOnlyAlertOnce(true)
-            setSmallIcon(R.drawable.linphone_notification)
+            setSmallIcon(R.drawable.ic_telephone_brand)
             setCategory(NotificationCompat.CATEGORY_CALL)
             setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             setPriority(NotificationCompat.PRIORITY_HIGH)

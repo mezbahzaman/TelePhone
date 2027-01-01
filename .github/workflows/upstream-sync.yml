@@ -1,0 +1,130 @@
+name: Upstream Sync and Release
+
+on:
+  schedule:
+    # Check upstream once per day at 04:23 UTC.
+    - cron: "23 4 * * *"
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: upstream-sync-release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    name: Sync upstream and prepare release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      release: ${{ steps.decide.outputs.release }}
+      tag: ${{ steps.decide.outputs.tag }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config user.name "TelePhone Bot"
+          git config user.email "telephone-bot@users.noreply.github.com"
+
+      - name: Merge upstream master when available
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/BelledonneCommunications/linphone-android.git 2>/dev/null || true
+          git fetch upstream master --no-tags
+          BEHIND=$(git rev-list --count HEAD..upstream/master)
+          echo "Commits available from upstream: ${BEHIND}"
+          if [ "${BEHIND}" -gt 0 ]; then
+            echo "Merging upstream master, preferring fork changes on conflicts"
+            if ! git merge --no-edit -X ours upstream/master; then
+              echo "Merge needs manual conflict resolution; keeping fork versions"
+              CONFLICTS=$(git diff --name-only --diff-filter=U)
+              if [ -z "${CONFLICTS}" ]; then
+                echo "Merge failed without conflict markers" >&2
+                exit 1
+              fi
+              while IFS= read -r FILE; do
+                [ -z "${FILE}" ] && continue
+                if git cat-file -e ":2:${FILE}" 2>/dev/null; then
+                  git checkout --ours -- "${FILE}"
+                  git add "${FILE}"
+                else
+                  git rm -f -- "${FILE}" >/dev/null 2>&1 || git rm -f -- "${FILE}"
+                fi
+              done <<< "${CONFLICTS}"
+              git commit --no-edit
+            fi
+          else
+            echo "Fork already contains upstream master"
+          fi
+
+      - name: Decide whether to release and bump version
+        id: decide
+        shell: bash
+        run: |
+          set -euo pipefail
+          LATEST_TAG=$(git tag --list 'v*' --sort=-v:refname | head -n 1 || true)
+          if [ -n "${LATEST_TAG}" ]; then
+            CHANGES=$(git rev-list --count "${LATEST_TAG}..HEAD")
+          else
+            CHANGES=$(git rev-list --count HEAD)
+          fi
+          echo "Commits since latest release tag [${LATEST_TAG:-none}]: ${CHANGES}"
+          if [ "${CHANGES}" -eq 0 ]; then
+            echo "No new fork or upstream changes to release"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          NEW_VERSION=$(python3 - <<'PY'
+          import re
+          path = 'app/build.gradle.kts'
+          content = open(path, encoding='utf-8').read()
+          code_match = re.search(r'versionCode\s*=\s*(\d+)', content)
+          name_match = re.search(r'versionName\s*=\s*"([^"]+)"', content)
+          if not code_match or not name_match:
+              raise SystemExit('versionCode/versionName not found')
+          new_code = int(code_match.group(1)) + 1
+          version = name_match.group(1)
+          parts = version.split('.')
+          while len(parts) < 3:
+              parts.append('0')
+          try:
+              parts[-1] = str(int(parts[-1]) + 1)
+          except ValueError:
+              parts.append('1')
+          new_version = '.'.join(parts)
+          content = re.sub(r'versionCode\s*=\s*\d+[^\n]*', f'versionCode = {new_code}', content, count=1)
+          content = re.sub(r'versionName\s*=\s*"[^"]+"', f'versionName = "{new_version}"', content, count=1)
+          open(path, 'w', encoding='utf-8').write(content)
+          print(new_version)
+          PY
+          )
+          NEW_TAG="v${NEW_VERSION}"
+          echo "Bumping version to ${NEW_VERSION} and tagging ${NEW_TAG}"
+          git add app/build.gradle.kts
+          git commit -m "Release TelePhone ${NEW_TAG}"
+          git tag -a "${NEW_TAG}" -m "TelePhone ${NEW_TAG}"
+          git push origin HEAD:master "refs/tags/${NEW_TAG}"
+          echo "release=true" >> "$GITHUB_OUTPUT"
+          echo "tag=${NEW_TAG}" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: Build and publish synced release
+    needs: sync
+    if: needs.sync.outputs.release == 'true'
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.sync.outputs.tag }}
+    secrets: inherit

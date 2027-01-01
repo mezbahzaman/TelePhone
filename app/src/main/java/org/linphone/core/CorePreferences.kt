@@ -369,6 +369,34 @@ class CorePreferences
             config.setString("ui", "theme_main_color", value)
         }
 
+    @get:AnyThread @set:WorkerThread
+    var appFont: String
+        get() = config.getString("ui", "app_font", "noto_sans") ?: "noto_sans"
+        set(value) {
+            config.setString("ui", "app_font", value)
+        }
+
+    @get:AnyThread @set:WorkerThread
+    var updateNeverAskAgain: Boolean
+        get() = config.getBool("app", "update_never_ask_again", false)
+        set(value) {
+            config.setBool("app", "update_never_ask_again", value)
+        }
+
+    @get:AnyThread @set:WorkerThread
+    var updateReminderVersion: String
+        get() = config.getString("app", "update_reminder_version", "") ?: ""
+        set(value) {
+            config.setString("app", "update_reminder_version", value)
+        }
+
+    @get:AnyThread @set:WorkerThread
+    var updateReminderTimestamp: String
+        get() = config.getString("app", "update_reminder_timestamp", "0") ?: "0"
+        set(value) {
+            config.setString("app", "update_reminder_timestamp", value)
+        }
+
     // Customization options
 
     @get:AnyThread @set:WorkerThread

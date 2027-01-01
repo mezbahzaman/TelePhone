@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "TelePhone">
 ]>
 <resources>
     <string name="sip_address">Adres SIP</string>
@@ -64,7 +64,7 @@
     <string name="notification_keep_app_alive_message">Kliknij, aby otworzyć</string>
     <string name="welcome_page_title">Witamy</string>
     <string name="welcome_page_subtitle">w &appName;</string>
-    <string name="welcome_page_1_message"><b>Bezpieczna</b> , <b>otwartoźródłowa</b> i <b>francuska</b> aplikacja komunikacyjna.</string>
+    <string name="welcome_page_1_message">A <b>secured</b> and <b>open source</b> communication app.</string>
     <string name="welcome_page_2_title">Zabezpieczone</string>
     <string name="welcome_page_2_message">Twoja komunikacja jest bezpieczna dzięki naszemu <b>szyfrowaniu typu end-to-end</b>.</string>
     <string name="welcome_page_3_title">Open source</string>

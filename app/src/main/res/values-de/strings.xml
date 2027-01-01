@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "TelePhone">
 ]>
 <resources>
     <string name="sip_address">SIP-Adresse</string>
@@ -66,7 +66,7 @@
     <string name="notification_keep_app_alive_message">Zum Öffnen klicken</string>
     <string name="welcome_page_title">Willkommen</string>
     <string name="welcome_page_subtitle">in &appName;</string>
-    <string name="welcome_page_1_message">Eine <b>sichere</b>, <b>Open Source</b> und <b>französische</b> Kommunikations-App.</string>
+    <string name="welcome_page_1_message">A <b>secured</b> and <b>open source</b> communication app.</string>
     <string name="welcome_page_2_title">Gesichert</string>
     <string name="welcome_page_2_message">Dank unserer <b>Ende-zu-Ende-Verschlüsselung</b> ist Ihre Verbindung sicher.</string>
     <string name="welcome_page_3_title">Open source</string>
@@ -270,7 +270,7 @@
     <string name="manage_account_device_remove">Entfernen</string>
     <string name="manage_account_device_last_connection">Letzte Verbindung:</string>
     <string name="manage_account_dialog_remove_account_title">Von Ihrem Konto abmelden?</string>
-    <string name="manage_account_dialog_remove_account_message">Wenn Sie Ihr Konto dauerhaft löschen möchten, gehen Sie zu: https://sip.linphone.org</string>
+    <string name="manage_account_dialog_remove_account_message">If you wish to delete your account permanently, go to your SIP account provider portal.</string>
     <string name="account_settings_title">Kontoeinstellungen</string>
     <string name="account_settings_push_notification_title">Push Benachrichtigungen zulassen</string>
     <string name="account_settings_push_notification_not_available_title">Push Benachrichtigungen sind nicht verfügbar!</string>

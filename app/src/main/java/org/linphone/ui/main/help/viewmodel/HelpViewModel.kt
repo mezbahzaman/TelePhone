@@ -38,6 +38,7 @@ import org.linphone.ui.GenericViewModel
 import org.linphone.utils.AppUtils
 import org.linphone.utils.Event
 import org.linphone.utils.FileUtils
+import org.linphone.utils.UpdateChecker
 
 class HelpViewModel
     @UiThread
@@ -68,7 +69,7 @@ class HelpViewModel
 
     val canConfigFileBeViewed = MutableLiveData<Boolean>()
 
-    val newVersionAvailableEvent: MutableLiveData<Event<Pair<String, String>>> by lazy {
+    val newVersionAvailableEvent: MutableLiveData<Event<UpdateChecker.UpdateInfo>> by lazy {
         MutableLiveData()
     }
 
@@ -99,31 +100,6 @@ class HelpViewModel
     private var versionClickCount: Int = 0
 
     private val coreListener = object : CoreListenerStub() {
-        @WorkerThread
-        override fun onVersionUpdateCheckResultReceived(
-            core: Core,
-            result: VersionUpdateCheckResult,
-            version: String?,
-            url: String?
-        ) {
-            when (result) {
-                VersionUpdateCheckResult.NewVersionAvailable -> {
-                    Log.i("$TAG Update available, version [$version], url [$url]")
-                    if (!version.isNullOrEmpty() && !url.isNullOrEmpty()) {
-                        newVersionAvailableEvent.postValue(Event(Pair(version, url)))
-                    }
-                }
-                VersionUpdateCheckResult.UpToDate -> {
-                    Log.i("$TAG This version is up-to-date")
-                    versionUpToDateEvent.postValue(Event(true))
-                }
-                else -> {
-                    Log.e("$TAG Can't check for update, an error happened [$result]")
-                    errorEvent.postValue(Event(true))
-                }
-            }
-        }
-
         @WorkerThread
         override fun onLogCollectionUploadStateChanged(
             core: Core,
@@ -172,7 +148,7 @@ class HelpViewModel
 
             printLogsInLogcat.postValue(corePreferences.printLogsInLogcat)
             developerSettingsEnabled.postValue(corePreferences.showDeveloperSettings)
-            checkUpdateAvailable.postValue(corePreferences.checkForUpdateServerUrl.isNotEmpty())
+            checkUpdateAvailable.postValue(true)
             uploadLogsAvailable.postValue(!core.logCollectionUploadServerUrl.isNullOrEmpty())
         }
     }
@@ -232,10 +208,22 @@ class HelpViewModel
 
     @UiThread
     fun checkForUpdate() {
-        val currentVersion = version.value.orEmpty()
-        coreContext.postOnCoreThread { core ->
-            Log.i("$TAG Checking for update using current version [$currentVersion]")
-            core.checkForUpdate(currentVersion)
+        Log.i("$TAG Checking for update using current version [${version.value}]")
+        UpdateChecker.check { result ->
+            when (result) {
+                is UpdateChecker.Result.UpdateAvailable -> {
+                    Log.i("$TAG Update available, version [${result.info.version}], url [${result.info.releaseUrl}]")
+                    newVersionAvailableEvent.postValue(Event(result.info))
+                }
+                UpdateChecker.Result.UpToDate -> {
+                    Log.i("$TAG This version is up-to-date")
+                    versionUpToDateEvent.postValue(Event(true))
+                }
+                is UpdateChecker.Result.Error -> {
+                    Log.e("$TAG Can't check for update: ${result.message}")
+                    errorEvent.postValue(Event(true))
+                }
+            }
         }
     }
 

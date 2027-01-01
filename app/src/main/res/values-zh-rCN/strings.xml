@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "TelePhone">
 ]>
 <resources>
     <string name="content_description_schedule_meeting">安排会议</string>
@@ -302,7 +302,7 @@
     <string name="manage_account_device_remove">删除</string>
     <string name="manage_account_device_last_connection">上次连接：</string>
     <string name="manage_account_dialog_remove_account_title">退出登录并注销您的账户（该账户信息会被清除）？</string>
-    <string name="manage_account_dialog_remove_account_message">如果您想永久删除您的账户，请转到：https://sip.linphone.org</string>
+    <string name="manage_account_dialog_remove_account_message">If you wish to delete your account permanently, go to your SIP account provider portal.</string>
     <string name="account_settings_title">账户设置</string>
     <string name="account_settings_push_notification_title">允许推送通知</string>
     <string name="account_settings_push_notification_not_available_title">推送通知不可用！</string>
@@ -773,7 +773,7 @@
     <string name="settings_advanced_enable_auto_answer_incoming_calls_after_delay_title">自动应答呼叫前的延迟</string>
     <string name="history_dialog_delete_call_logs_title">您真的要删除与该人的历史记录吗？</string>
     <string name="assistant_dialog_general_terms_and_privacy_policy_title">通用条款和隐私政策</string>
-    <string name="welcome_page_1_message">一款 <b>安全</b>、<b>开源</b> 、<b>法国</b> 通讯应用app。</string>
+    <string name="welcome_page_1_message">A <b>secured</b> and <b>open source</b> communication app.</string>
     <string name="drawer_menu_manage_account">管理个人资料</string>
     <string name="settings_advanced_use_smff_format_for_call_recordings_subtitle">将使用专有文件格式</string>
     <string name="help_version_up_to_date_toast_message">版本是最新的</string>

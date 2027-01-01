@@ -44,6 +44,7 @@ import org.linphone.ui.main.settings.viewmodel.SettingsViewModel
 import org.linphone.utils.AppUtils
 import org.linphone.utils.DialogUtils
 import org.linphone.utils.Event
+import org.linphone.utils.UpdateUi
 import java.lang.Exception
 
 @UiThread
@@ -121,6 +122,23 @@ class SettingsFragment : GenericMainFragment() {
             if (value != viewModel.color.value.orEmpty()) {
                 Log.i("$TAG Selected color is now [$label] ($value)")
                 viewModel.setColor(value)
+            }
+        }
+
+        override fun onNothingSelected(parent: AdapterView<*>?) {
+        }
+    }
+
+    private val fontListener = object : AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+            if (position !in viewModel.availableFontsValues.indices) return
+            val label = viewModel.availableFontsNames[position]
+            val value = viewModel.availableFontsValues[position]
+            val current = viewModel.font.value ?: return
+            // Be careful not to create an infinite loop
+            if (value != current) {
+                Log.i("$TAG Selected font is now [$label] ($value)")
+                viewModel.setFont(value)
             }
         }
 
@@ -327,6 +345,28 @@ class SettingsFragment : GenericMainFragment() {
                 viewModel.availableColorsValues.indexOf(color)
             )
             binding.userInterfaceSettings.colorSpinner.onItemSelectedListener = colorListener
+        }
+
+        // Choose app font
+        val fontAdapter = ArrayAdapter(
+            requireContext(),
+            R.layout.drop_down_item,
+            viewModel.availableFontsNames
+        )
+        fontAdapter.setDropDownViewResource(R.layout.generic_dropdown_cell)
+        binding.userInterfaceSettings.fontSpinner.adapter = fontAdapter
+
+        viewModel.font.observe(viewLifecycleOwner) { font ->
+            binding.userInterfaceSettings.fontSpinner.setSelection(
+                viewModel.availableFontsValues.indexOf(font)
+            )
+            binding.userInterfaceSettings.fontSpinner.onItemSelectedListener = fontListener
+        }
+
+        viewModel.updateAvailableEvent.observe(viewLifecycleOwner) {
+            it.consume { info ->
+                UpdateUi.showUpdateAvailableDialog(requireActivity(), viewLifecycleOwner, info)
+            }
         }
 
         // Tunnel mode

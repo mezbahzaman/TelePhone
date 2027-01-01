@@ -28,9 +28,10 @@ import android.graphics.RectF
 import android.text.TextPaint
 import android.util.TypedValue
 import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.IconCompat
 import org.linphone.R
+import org.linphone.ui.AppFonts
+import org.linphone.ui.NotoSansFont
 import org.linphone.utils.AppUtils
 import androidx.core.graphics.createBitmap
 
@@ -99,7 +100,7 @@ class AvatarGenerator(private val context: Context) {
         textPainter.isAntiAlias = true
         textPainter.textSize = textSize
         textPainter.color = textColor
-        textPainter.typeface = ResourcesCompat.getFont(context, R.font.noto_sans_800)
+        textPainter.typeface = AppFonts.getTypeface(context, NotoSansFont.NotoSansExtraBold)
         return textPainter
     }
 

@@ -41,12 +41,14 @@ import org.linphone.core.MediaEncryption
 import org.linphone.core.Tunnel
 import org.linphone.core.VFS
 import org.linphone.core.tools.Log
+import org.linphone.ui.AppFonts
 import org.linphone.ui.GenericViewModel
 import org.linphone.ui.main.settings.model.CardDavLdapModel
 import org.linphone.ui.main.settings.model.CodecModel
 import org.linphone.utils.AppUtils
 import org.linphone.utils.Event
 import org.linphone.utils.LinphoneUtils
+import org.linphone.utils.UpdateChecker
 
 class SettingsViewModel
     @UiThread
@@ -213,6 +215,34 @@ class SettingsViewModel
         "titanium",
         "mineral_blue"
     )
+
+    val font = MutableLiveData<String>()
+    val availableFontsNames = arrayListOf(
+        AppUtils.getString(R.string.font_noto_sans),
+        AppUtils.getString(R.string.font_google_sans),
+        AppUtils.getString(R.string.font_lato),
+        AppUtils.getString(R.string.font_linotte),
+        AppUtils.getString(R.string.font_roboto),
+        AppUtils.getString(R.string.font_inter),
+        AppUtils.getString(R.string.font_poppins),
+        AppUtils.getString(R.string.font_montserrat),
+        AppUtils.getString(R.string.font_open_sans)
+    )
+    val availableFontsValues = arrayListOf(
+        "noto_sans",
+        "google_sans",
+        "lato",
+        "linotte",
+        "roboto",
+        "inter",
+        "poppins",
+        "montserrat",
+        "open_sans"
+    )
+
+    val updateAvailableEvent: MutableLiveData<Event<UpdateChecker.UpdateInfo>> by lazy {
+        MutableLiveData()
+    }
 
     // Tunnel settings
     val tunnelMainHost = MutableLiveData<String>()
@@ -388,6 +418,7 @@ class SettingsViewModel
             autoShowDialpad.postValue(corePreferences.automaticallyShowDialpad)
             theme.postValue(corePreferences.darkMode)
             color.postValue(corePreferences.themeMainColor)
+            font.postValue(AppFonts.currentKey())
 
             if (core.tunnelAvailable()) {
                 setupTunnel()
@@ -805,6 +836,36 @@ class SettingsViewModel
             corePreferences.themeMainColor = colorName
             Log.i("$TAG Color [$colorName] saved")
             recreateActivityEvent.postValue(Event(true))
+        }
+    }
+
+    @UiThread
+    fun setFont(fontKey: String) {
+        if (fontKey !in AppFonts.availableKeys) return
+        font.value = fontKey
+        coreContext.postOnCoreThread {
+            corePreferences.appFont = fontKey
+            Log.i("$TAG Font [$fontKey] saved")
+            recreateActivityEvent.postValue(Event(true))
+        }
+    }
+
+    @UiThread
+    fun checkForUpdates() {
+        Log.i("$TAG Manual update check requested")
+        UpdateChecker.check { result ->
+            when (result) {
+                is UpdateChecker.Result.UpdateAvailable -> {
+                    updateAvailableEvent.postValue(Event(result.info))
+                }
+                UpdateChecker.Result.UpToDate -> {
+                    showGreenToast(R.string.update_up_to_date_toast, R.drawable.info)
+                }
+                is UpdateChecker.Result.Error -> {
+                    Log.e("$TAG Manual update check failed: ${result.message}")
+                    showRedToast(R.string.update_check_error_toast, R.drawable.warning_circle)
+                }
+            }
         }
     }
 

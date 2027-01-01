@@ -33,8 +33,8 @@ import org.linphone.databinding.HelpFragmentBinding
 import org.linphone.ui.GenericActivity
 import org.linphone.ui.main.fragment.GenericMainFragment
 import org.linphone.ui.main.help.viewmodel.HelpViewModel
-import org.linphone.utils.ConfirmationDialogModel
 import org.linphone.utils.DialogUtils
+import org.linphone.utils.UpdateUi
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModelProvider
 
@@ -97,10 +97,8 @@ class HelpFragment : GenericMainFragment() {
         }
 
         viewModel.newVersionAvailableEvent.observe(viewLifecycleOwner) {
-            it.consume { pair ->
-                val version = pair.first
-                val url = pair.second
-                showUpdateAvailableDialog(version, url)
+            it.consume { info ->
+                UpdateUi.showUpdateAvailableDialog(requireActivity(), viewLifecycleOwner, info)
             }
         }
 
@@ -121,32 +119,6 @@ class HelpFragment : GenericMainFragment() {
                 )
             }
         }
-    }
-
-    private fun showUpdateAvailableDialog(version: String, url: String) {
-        val message = getString(R.string.help_dialog_update_available_message, version)
-
-        val model = ConfirmationDialogModel()
-        val dialog = DialogUtils.getUpdateAvailableDialog(
-            requireActivity(),
-            model,
-            message
-        )
-
-        model.dismissEvent.observe(viewLifecycleOwner) {
-            it.consume {
-                dialog.dismiss()
-            }
-        }
-
-        model.confirmEvent.observe(viewLifecycleOwner) {
-            it.consume {
-                openUrlInBrowser(url)
-                dialog.dismiss()
-            }
-        }
-
-        dialog.show()
     }
 
     private fun openUrlInBrowser(url: String) {

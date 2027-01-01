@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "TelePhone">
 ]>
 <resources>
     <string name="device_id">Apparaat-ID</string>
@@ -197,7 +197,7 @@
     <string name="manage_account_device_remove">Verwijderen</string>
     <string name="manage_account_device_last_connection">Laatste verbinding:</string>
     <string name="manage_account_dialog_remove_account_title">Uitloggen uit je account?</string>
-    <string name="manage_account_dialog_remove_account_message">Als je je account permanent wilt verwijderen, ga naar: https://sip.linphone.org</string>
+    <string name="manage_account_dialog_remove_account_message">If you wish to delete your account permanently, go to your SIP account provider portal.</string>
     <string name="account_settings_title">Accountinstellingen</string>
     <string name="content_description_chat_open_attach_file">Open bestandskiezer</string>
     <string name="content_description_ldap_save">Sla LDAP-configuratie op</string>
@@ -249,7 +249,7 @@
     <string name="settings_security_enable_vfs_dialog_confirmation_message">Zodra dit is geactiveerd, moet je de app opnieuw starten.\nDaarna wordt alle applicatiedata versleuteld en is deze alleen nog toegankelijk via de applicatie.\n\nWees voorzichtig: dit kan niet ongedaan worden gemaakt!</string>
     <string name="settings_calls_change_ringtone_title">Beltoon wijzigen</string>
     <string name="settings_conversations_mark_as_read_when_dismissing_notif_title">Gesprek als gelezen markeren bij het sluiten van berichtmelding</string>
-    <string name="welcome_page_1_message">Een <b>beveiligde</b>, <b>open source</b> en <b>Franstalige</b> communicatie-app.</string>
+    <string name="welcome_page_1_message">A <b>secured</b> and <b>open source</b> communication app.</string>
     <string name="welcome_page_3_title">Open-source</string>
     <string name="welcome_page_3_message">Een <b>gratis</b> en open source applicatie sinds <b>2001</b>.</string>
     <string name="file_successfully_exported_to_media_store_toast">Bestand is geëxporteerd naar de galerij</string>

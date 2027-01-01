@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "TelePhone">
 ]>
 <resources>
     <string name="sip_address_display_name">Отображаемое имя</string>
@@ -115,7 +115,7 @@
     <string name="notification_channel_service_desc">Эта служба будет работать постоянно, чтобы поддерживать приложение в рабочем состоянии и позволять вам принимать звонки и сообщения без push-уведомлений.</string>
     <string name="notification_mark_message_as_read">Отметить как прочитанное</string>
     <string name="welcome_page_title">Добро пожаловать</string>
-    <string name="welcome_page_1_message"><b>Защищённое</b>, <b>с открытым исходным кодом</b> и <b>французское</b> приложение для общения.</string>
+    <string name="welcome_page_1_message">A <b>secured</b> and <b>open source</b> communication app.</string>
     <string name="welcome_page_2_title">Безопасный</string>
     <string name="file_successfully_exported_to_media_store_toast">Файл экспортирован в собственную галерею</string>
     <string name="export_file_to_media_store_error_toast">Ошибка при попытке экспортировать файл в собственную галерею</string>
@@ -239,7 +239,7 @@
     <string name="settings_advanced_video_codecs_title">Видеокодеки</string>
     <string name="manage_account_edit_picture">Редактировать изображение</string>
     <string name="manage_account_add_picture">Добавить изображение</string>
-    <string name="manage_account_dialog_remove_account_message">Если вы хотите удалить свою учетную запись навсегда, перейдите по ссылке: https://sip.linphone.org</string>
+    <string name="manage_account_dialog_remove_account_message">If you wish to delete your account permanently, go to your SIP account provider portal.</string>
     <string name="account_settings_turn_username_title">Имя пользователя TURN</string>
     <string name="account_settings_audio_video_conference_factory_uri_title">URI фабрики аудио/видео конференции</string>
     <string name="assistant_third_party_sip_account_warning_ok">Я понял</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "TelePhone">
 ]>
 <resources>
     <string name="sip_address">SIP adresa</string>
@@ -114,7 +114,7 @@
     <string name="settings_network_use_wifi_only">Používat pouze sítě Wi-Fi</string>
     <string name="settings_advanced_enable_auto_answer_incoming_calls_after_delay_hint">Prodleva v milisekundách</string>
     <string name="manage_account_status_failed_summary">Připojení účtu selhalo, zkontrolujte nastavení.</string>
-    <string name="manage_account_dialog_remove_account_message">Pokud si přejete nevratně smazat svůj účet, navštivte: https://sip.linphone.org</string>
+    <string name="manage_account_dialog_remove_account_message">If you wish to delete your account permanently, go to your SIP account provider portal.</string>
     <string name="account_settings_conference_factory_uri_title">URI konfiguračního serveru konference</string>
     <string name="account_settings_cpim_in_basic_conversations_title">Použít CPIM v \"základních\" konverzacích</string>
     <string name="account_settings_replace_plus_by_00_title">Při formátování telefonních čísel nahradit \"+\" za \"00\"</string>
@@ -184,7 +184,7 @@
     <string name="notification_keep_app_alive_message">Klepněte pro otevření</string>
     <string name="welcome_page_title">Vítejte</string>
     <string name="welcome_page_subtitle">v &appName;</string>
-    <string name="welcome_page_1_message"><b>Bezpečná</b>, <b> otevřená</b> a<b> Francouzská</b> komunikační aplikace.</string>
+    <string name="welcome_page_1_message">A <b>secured</b> and <b>open source</b> communication app.</string>
     <string name="welcome_page_2_title">Zabezpečená</string>
     <string name="welcome_page_3_title">Otevřená</string>
     <string name="welcome_page_3_message"><b>Bezplatná</b> a otevřená aplikace od roku <b>2001</b>.</string>

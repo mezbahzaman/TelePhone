@@ -44,6 +44,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -75,6 +76,8 @@ import org.linphone.utils.DialogUtils
 import org.linphone.utils.Event
 import org.linphone.utils.FileUtils
 import org.linphone.utils.LinphoneUtils
+import org.linphone.utils.UpdateChecker
+import org.linphone.utils.UpdateUi
 import androidx.core.content.edit
 import org.linphone.ui.sso.SingleSignOnActivity
 
@@ -446,11 +449,40 @@ class MainActivity : GenericActivity() {
             handleIntent(intent)
         }
 
+        if (savedInstanceState == null) {
+            checkForUpdatesOnLaunch()
+        }
+
         if (corePreferences.useCallRedirectionService) {
             Log.i(
                 "$TAG Call redirection service enabled, making sure we have the required permissions and role granted"
             )
             requestCallRedirectionPermissionsAndRole()
+        }
+    }
+
+    private fun checkForUpdatesOnLaunch() {
+        if (corePreferences.updateNeverAskAgain) {
+            Log.i("$TAG Skipping automatic update check because user chose never ask again")
+            return
+        }
+        UpdateChecker.check { result ->
+            when (result) {
+                is UpdateChecker.Result.UpdateAvailable -> {
+                    Log.i("$TAG Update available on launch: [${result.info.version}]")
+                    if (UpdateChecker.isAutomaticPromptAllowed(result.info) &&
+                        !isFinishing && !isDestroyed &&
+                        lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                        UpdateUi.showUpdateAvailableDialog(this, this, result.info)
+                    }
+                }
+                UpdateChecker.Result.UpToDate -> {
+                    Log.i("$TAG App is up-to-date on launch check")
+                }
+                is UpdateChecker.Result.Error -> {
+                    Log.w("$TAG Automatic update check failed silently: ${result.message}")
+                }
+            }
         }
     }
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "TelePhone">
 ]>
 <resources>
     <string name="sip_address">SIP-адреса</string>
@@ -87,7 +87,7 @@
         <item quantity="other">%s файлів завантажується</item>
     </plurals>
     <string name="notification_keep_app_alive_message">Натисніть, щоб відкрити</string>
-    <string name="welcome_page_1_message"><b>Захищений</b>, <b>з відкритим вихідним кодом</b> та <b>французький</b> застосунок для спілкування.</string>
+    <string name="welcome_page_1_message">A <b>secured</b> and <b>open source</b> communication app.</string>
     <string name="media_playback_low_volume_warning_toast">Гучність занадто низька, можливо, ви нічого не чуєте!</string>
     <string name="remote_provisioning_config_failed_toast">Помилка під час спроби завантажити та застосувати віддалену конфігурацію</string>
     <string name="assistant_dialog_general_terms_and_privacy_policy_message">Продовжуючи, Ви приймаєте наші %1$s та %2$s.</string>
@@ -378,7 +378,7 @@
     <string name="manage_account_device_remove">Видалити</string>
     <string name="manage_account_device_last_connection">Останнє з\'єднання:</string>
     <string name="manage_account_dialog_remove_account_title">Вийти з облікового запису?</string>
-    <string name="manage_account_dialog_remove_account_message">Якщо ви хочете видалити свій обліковий запис назавжди, перейдіть за посиланням: https://sip.linphone.org</string>
+    <string name="manage_account_dialog_remove_account_message">If you wish to delete your account permanently, go to your SIP account provider portal.</string>
     <string name="account_settings_title">Налаштування облікового запису</string>
     <string name="account_settings_push_notification_title">Дозволити push-сповіщення</string>
     <string name="account_settings_push_notification_not_available_title">Push-сповіщення недоступні!</string>

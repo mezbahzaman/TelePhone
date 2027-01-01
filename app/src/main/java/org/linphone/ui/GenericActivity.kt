@@ -73,6 +73,7 @@ open class GenericActivity : AppCompatActivity() {
             "red" -> theme.applyStyle(R.style.Theme_LinphoneRed, true)
             else -> theme.applyStyle(R.style.Theme_Linphone, true)
         }
+        AppFonts.applyFontOverlay(theme)
         return theme
     }
 

@@ -4,10 +4,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <import type="android.view.View" />
         <variable
             name="viewModel"
-            type="org.linphone.utils.ConfirmationDialogModel" />
+            type="org.linphone.utils.UpdateAvailableDialogModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -36,8 +35,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
             android:paddingTop="@dimen/dialog_top_bottom_margin"
-            android:text="@string/help_dialog_update_available_title"
+            android:text="@string/update_dialog_title"
             app:layout_constraintVertical_chainStyle="packed"
             app:layout_constraintBottom_toTopOf="@id/message"
             app:layout_constraintStart_toStartOf="@id/dialog_background"
@@ -52,54 +52,62 @@
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp"
             android:layout_marginTop="10dp"
-            android:text="@string/help_dialog_update_available_message"
+            android:text="@{viewModel.message}"
             android:textSize="14sp"
-            app:layout_constraintBottom_toTopOf="@id/cancel"
+            app:layout_constraintBottom_toTopOf="@id/buttons"
             app:layout_constraintStart_toStartOf="@id/dialog_background"
             app:layout_constraintEnd_toEndOf="@id/dialog_background"
             app:layout_constraintTop_toBottomOf="@id/title" />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:onClick="@{() -> viewModel.confirm()}"
-            style="@style/primary_dialog_button_label_style"
-            android:id="@+id/confirm"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/buttons"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp"
-            android:text="@string/dialog_install"
-            app:layout_constrainedWidth="true"
-            app:layout_constraintHorizontal_bias="1"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="@id/dialog_background"
-            app:layout_constraintEnd_toStartOf="@id/cancel"
-            app:layout_constraintTop_toTopOf="@id/cancel"
-            app:layout_constraintBottom_toBottomOf="@id/cancel"/>
-
-        <androidx.appcompat.widget.AppCompatTextView
-            android:onClick="@{() -> viewModel.dismiss()}"
-            style="@style/secondary_dialog_button_label_style"
-            android:id="@+id/cancel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:layout_marginStart="15dp"
-            android:layout_marginEnd="15dp"
-            android:text="@string/dialog_cancel"
-            app:layout_constrainedWidth="true"
-            app:layout_constraintStart_toEndOf="@id/confirm"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@id/anchor"
             app:layout_constraintEnd_toEndOf="@id/dialog_background"
-            app:layout_constraintTop_toBottomOf="@id/message"
-            app:layout_constraintBottom_toTopOf="@id/anchor"/>
+            app:layout_constraintStart_toStartOf="@id/dialog_background"
+            app:layout_constraintTop_toBottomOf="@id/message">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/primary_dialog_button_label_style"
+                android:id="@+id/update_now"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="@{() -> viewModel.updateNow()}"
+                android:text="@string/update_now" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/secondary_dialog_button_label_style"
+                android:id="@+id/remind_later"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:onClick="@{() -> viewModel.remindLater()}"
+                android:text="@string/update_remind_later" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                style="@style/secondary_dialog_button_label_style"
+                android:id="@+id/never_ask_again"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:onClick="@{() -> viewModel.neverAskAgain()}"
+                android:text="@string/update_never_ask_again" />
+
+        </LinearLayout>
 
         <View
             android:id="@+id/anchor"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/dialog_top_bottom_margin"
-            app:layout_constraintTop_toBottomOf="@id/cancel"
+            app:layout_constraintTop_toBottomOf="@id/buttons"
             app:layout_constraintStart_toStartOf="@id/dialog_background"
             app:layout_constraintEnd_toEndOf="@id/dialog_background"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

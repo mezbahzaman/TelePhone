@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="AppFontTheme">
+        <attr name="appFontFamilyLight" format="reference" />
+        <attr name="appFontFamily" format="reference" />
+        <attr name="appFontFamilyMedium" format="reference" />
+        <attr name="appFontFamilySemiBold" format="reference" />
+        <attr name="appFontFamilyBold" format="reference" />
+        <attr name="appFontFamilyExtraBold" format="reference" />
+    </declare-styleable>
+</resources>

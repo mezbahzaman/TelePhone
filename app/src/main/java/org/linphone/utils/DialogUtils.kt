@@ -66,6 +66,7 @@ import org.linphone.ui.main.contacts.model.ContactTrustDialogModel
 import org.linphone.ui.main.contacts.model.NumberOrAddressPickerDialogModel
 import org.linphone.ui.main.model.GroupSetOrEditSubjectDialogModel
 import androidx.core.graphics.drawable.toDrawable
+import org.linphone.ui.AppFonts
 import org.linphone.databinding.DialogAssistantCreateAccountPhoneNumberValidationNotAvailableBinding
 import org.linphone.databinding.DialogDeleteMeetingBinding
 import org.linphone.databinding.DialogLeaveGroupConversationBinding
@@ -467,7 +468,7 @@ class DialogUtils {
         @UiThread
         fun getUpdateAvailableDialog(
             context: Context,
-            viewModel: ConfirmationDialogModel,
+            viewModel: UpdateAvailableDialogModel,
             message: String
         ): Dialog {
             val binding: DialogUpdateAvailableBinding = DataBindingUtil.inflate(
@@ -636,6 +637,7 @@ class DialogUtils {
         @UiThread
         private fun getDialog(context: Context, binding: ViewDataBinding): Dialog {
             val dialog = Dialog(context, R.style.Theme_LinphoneDialog)
+            AppFonts.applyFontOverlay(dialog.context)
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
             dialog.setContentView(binding.root)
 

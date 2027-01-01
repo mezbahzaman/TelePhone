@@ -1,12 +1,13 @@
 <resources>
-    <style name="AppSplashScreenTheme" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/background_color_alt_dark_mode</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/linphone_splashscreen</item>
-        <item name="postSplashScreenTheme">@style/Theme.Linphone</item>
-    </style>
-
-    <!-- Base application theme. -->
+<!-- Base application theme. -->
     <style name="Theme.Linphone" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="appFontFamilyLight">@font/noto_sans_light</item>
+        <item name="appFontFamily">@font/noto_sans_regular</item>
+        <item name="appFontFamilyMedium">@font/noto_sans_medium</item>
+        <item name="appFontFamilySemiBold">@font/noto_sans_semi_bold</item>
+        <item name="appFontFamilyBold">@font/noto_sans_bold</item>
+        <item name="appFontFamilyExtraBold">@font/noto_sans_extra_bold</item>
+
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <!-- Customize your theme here. -->
         <item name="android:windowActivityTransitions">true</item>
