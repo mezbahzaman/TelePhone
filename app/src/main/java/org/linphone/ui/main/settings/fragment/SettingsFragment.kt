@@ -88,29 +88,24 @@ class SettingsFragment : GenericMainFragment() {
 
     private val themeListener = object : AdapterView.OnItemSelectedListener {
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+            if (position !in viewModel.availableThemesValues.indices) return
             val label = viewModel.availableThemesNames[position]
             val value = viewModel.availableThemesValues[position]
+            // Spinner selection callbacks fire again when the section becomes visible or after
+            // recreation. Ignore the callback unless the user actually picked another theme,
+            // otherwise the activity would recreate itself in an endless loop.
+            if (value == viewModel.theme.value) {
+                Log.i("$TAG Theme is already [$label] ($value)")
+                return
+            }
             Log.i("$TAG Selected theme is now [$label] ($value)")
-            viewModel.setTheme(value)
 
             when (value) {
-                0 -> {
-                    Compatibility.forceLightMode(requireContext())
-                    requireActivity().recreate()
-                }
-                1 -> {
-                    Compatibility.forceDarkMode(requireContext())
-                    requireActivity().recreate()
-                }
-                2 -> {
-                    Compatibility.forceDarkMode(requireContext())
-                    requireActivity().recreate()
-                }
-                else -> {
-                    Compatibility.setAutoLightDarkMode(requireContext())
-                    requireActivity().recreate()
-                }
+                0 -> Compatibility.forceLightMode(requireContext())
+                1, 2 -> Compatibility.forceDarkMode(requireContext())
+                else -> Compatibility.setAutoLightDarkMode(requireContext())
             }
+            viewModel.setTheme(value)
         }
 
         override fun onNothingSelected(parent: AdapterView<*>?) {
@@ -325,7 +320,6 @@ class SettingsFragment : GenericMainFragment() {
         binding.userInterfaceSettings.dynamicColorSwitch.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked != (viewModel.dynamicColor.value == true)) {
                 viewModel.setDynamicColor(isChecked)
-                requireActivity().recreate()
             }
         }
 

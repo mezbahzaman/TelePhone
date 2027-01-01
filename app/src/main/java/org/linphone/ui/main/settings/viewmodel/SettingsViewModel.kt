@@ -788,20 +788,24 @@ class SettingsViewModel
 
     @UiThread
     fun setTheme(themeValue: Int) {
+        theme.value = themeValue
         coreContext.postOnCoreThread {
             corePreferences.darkMode = themeValue
             Log.i("$TAG Theme [$themeValue] saved")
+            // Recreate only after the preference has been persisted, so the new activity reads
+            // the selected theme instead of the previous value.
+            recreateActivityEvent.postValue(Event(true))
         }
-        theme.value = themeValue
     }
 
     @UiThread
     fun setDynamicColor(enabled: Boolean) {
+        dynamicColor.value = enabled
         coreContext.postOnCoreThread {
             corePreferences.dynamicColor = enabled
             Log.i("$TAG Dynamic color [$enabled] saved")
+            recreateActivityEvent.postValue(Event(true))
         }
-        dynamicColor.value = enabled
     }
 
     @UiThread

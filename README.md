@@ -68,7 +68,7 @@ To build locally you can still use Gradle with JDK 21 and Android SDK platform `
 ./gradlew assembleDebug
 ```
 
-Release signing is configured through `keystore.properties` and `bc-android.keystore`, or in CI via `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD` and `RELEASE_KEY_ALIAS` repository secrets. If no release secrets are configured, CI generates a temporary release keystore so the APK is still signed and installable.
+Release signing is configured through `keystore.properties` and `bc-android.keystore`, or in CI via `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_PASSWORD` and `RELEASE_KEY_ALIAS` repository secrets. The official TelePhone releases are signed with a stable release key stored in repository Actions secrets, so future versions install as normal updates. Builds signed with a different key (including older releases signed before the key was stored, or local debug builds) require a one-time uninstall before installing.
 
 ## Attribution and licenses
 
