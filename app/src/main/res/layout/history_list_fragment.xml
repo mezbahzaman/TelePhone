@@ -34,7 +34,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="?attr/color_background_contrast_in_dark_mode">
+                android:background="?attr/color_main1_500">
 
                 <androidx.constraintlayout.widget.Group
                     android:layout_width="wrap_content"
@@ -82,7 +82,7 @@
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
                     android:orientation="horizontal"
-                    android:background="@android:color/transparent"
+                    android:background="@drawable/shape_squircle_gray_main2_100_r10_background"
                     app:layout_constraintTop_toTopOf="@id/history_list_background"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent">
@@ -103,9 +103,8 @@
                         android:maxLines="1"
                         android:ellipsize="end"
                         android:text="@string/history_list_filter_all_calls"
-                        android:layout_marginEnd="8dp"
-                        android:textColor="@{viewModel.missedCallsFilterSelected ? @color/main2_600 : @color/recents_chip_selected_text, default=@color/recents_chip_selected_text}"
-                        android:background="@{viewModel.missedCallsFilterSelected ? @drawable/shape_pill_idle_background : @drawable/shape_pill_selected_background}"
+                        android:textColor="@{viewModel.missedCallsFilterSelected ? @color/main2_600 : @color/bc_white, default=@color/bc_white}"
+                        android:background="@{viewModel.missedCallsFilterSelected ? null : @drawable/shape_squircle_main1_500_r10_background}"
                         android:selected="@{!viewModel.missedCallsFilterSelected}" />
 
                     <androidx.appcompat.widget.AppCompatTextView
@@ -124,8 +123,8 @@
                         android:maxLines="1"
                         android:ellipsize="end"
                         android:text="@string/history_list_filter_missed_calls"
-                        android:textColor="@{viewModel.missedCallsFilterSelected ? @color/recents_chip_selected_text : @color/main2_600, default=@color/main2_600}"
-                        android:background="@{viewModel.missedCallsFilterSelected ? @drawable/shape_pill_selected_background : @drawable/shape_pill_idle_background}"
+                        android:textColor="@{viewModel.missedCallsFilterSelected ? @color/bc_white : @color/main2_600, default=@color/main2_600}"
+                        android:background="@{viewModel.missedCallsFilterSelected ? @drawable/shape_squircle_main1_500_r10_background : null}"
                         android:selected="@{viewModel.missedCallsFilterSelected}" />
 
                 </LinearLayout>

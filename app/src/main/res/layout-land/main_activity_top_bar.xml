@@ -28,7 +28,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/top_bar_height"
-        android:background="?attr/color_background_contrast_in_dark_mode">
+        android:background="@drawable/shape_squircle_main1_500_r10_bottom">
 
         <androidx.constraintlayout.widget.Group
             android:layout_width="wrap_content"
@@ -82,8 +82,8 @@
             android:layout_marginEnd="10dp"
             android:gravity="center_vertical"
             android:text="@{viewModel.title, default=`Title`}"
-            android:textColor="?attr/color_main2_900"
-            android:textSize="22sp"
+            android:textColor="?attr/color_on_main"
+            android:textSize="20sp"
             android:includeFontPadding="false"
             app:layout_constraintEnd_toStartOf="@id/search_toggle"
             app:layout_constraintStart_toEndOf="@id/avatar"
@@ -148,8 +148,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:textCursorDrawable="@null"
-                android:textColor="?attr/color_main2_900"
-                android:textColorHint="?attr/color_hint_text"
+                android:textColor="?attr/color_on_main"
+                android:textColorHint="?attr/color_on_main"
                 android:textSize="16sp"
                 android:inputType="text"
                 android:paddingVertical="1dp"

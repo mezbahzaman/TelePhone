@@ -51,8 +51,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:text="@{model.avatarModel.name, default=`John Doe`}"
-            android:textSize="17sp"
-            android:textColor="?attr/color_main2_900"
+            android:textSize="14sp"
+            android:textColor="?attr/color_main2_800"
             app:layout_constraintStart_toEndOf="@id/avatar"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@id/date_time"/>
@@ -91,7 +91,7 @@
             android:background="@drawable/circle_transparent_button_background"
             android:contentDescription="@string/content_description_call_start"
             android:visibility="@{model.wasConference ? View.GONE : View.VISIBLE}"
-            app:tint="@color/orange_main_500"
+            app:tint="?attr/color_main2_500"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/call_log_display_name"
             app:layout_constraintBottom_toBottomOf="@id/date_time" />
