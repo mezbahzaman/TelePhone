@@ -21,6 +21,7 @@ package org.linphone.telecom
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Bundle
@@ -152,6 +153,34 @@ object GoogleDialerAccounts {
     @AnyThread
     fun owns(call: Call): Boolean {
         return ownedCallKeys.contains(callKey(call))
+    }
+
+    /**
+     * Calls placed or answered through a system calling account stay on the
+     * phone app's call screen. The Linphone call screen must not take over.
+     */
+    @AnyThread
+    fun usesSystemCallUi(call: Call): Boolean {
+        if (owns(call)) return true
+        return placingOutgoing && call.dir == Call.Dir.Outgoing
+    }
+
+    @AnyThread
+    fun hasSystemCallUi(): Boolean {
+        return placingOutgoing || ownedCallKeys.isNotEmpty()
+    }
+
+    fun openSystemDialer(context: Context) {
+        try {
+            val telecom = context.getSystemService(TelecomManager::class.java)
+            val dialerPackage = telecom?.defaultDialerPackage
+            val intent = dialerPackage?.let { context.packageManager.getLaunchIntentForPackage(it) }
+                ?: Intent(Intent.ACTION_DIAL)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(intent)
+        } catch (e: Exception) {
+            Log.e("$TAG Failed to return to the system dialer: $e")
+        }
     }
 
     @AnyThread

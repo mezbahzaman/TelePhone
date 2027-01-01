@@ -2,6 +2,10 @@
 [![pipeline status](https://gitlab.linphone.org/BC/public/linphone-android/badges/master/pipeline.svg)](https://gitlab.linphone.org/BC/public/linphone-android/commits/master) 
 [![weblate status](https://weblate.linphone.org/widget/linphone/linphone-android-6-0/status-badge.png)](https://weblate.linphone.org/engage/linphone/)
 
+TelePhone is a Linphone-based SIP phone. Each SIP account is published as a calling account, so the phone app can offer it beside the SIM cards.
+
+After the accounts appear, open Settings, then Advanced calls settings, then Calling accounts, and turn each SIP account on. Calls placed from the phone app with a SIP calling account stay on the phone app's call screen.
+
 Linphone is an open source softphone for voice and video over IP calling and instant messaging.
 
 It is fully SIP-based, for all calling, presence and IM features.

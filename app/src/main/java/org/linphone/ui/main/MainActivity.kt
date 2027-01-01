@@ -233,7 +233,18 @@ class MainActivity : GenericActivity() {
 
         viewModel.goBackToCallEvent.observe(this) {
             it.consume {
-                coreContext.showCallActivity()
+                coreContext.postOnCoreThread { core ->
+                    val call = core.currentCall ?: core.calls.firstOrNull()
+                    if (call != null && org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)) {
+                        coreContext.postOnMainThread {
+                            org.linphone.telecom.GoogleDialerAccounts.openSystemDialer(this)
+                        }
+                    } else {
+                        coreContext.postOnMainThread {
+                            coreContext.showCallActivity()
+                        }
+                    }
+                }
             }
         }
 

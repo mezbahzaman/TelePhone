@@ -735,15 +735,33 @@ class NotificationsManager
         currentlyRingingCallRemoteAddress = null
     }
 
+    private fun systemDialerIntent(): Intent {
+        val telecom = context.getSystemService(android.telecom.TelecomManager::class.java)
+        val dialerPackage = try {
+            telecom?.defaultDialerPackage
+        } catch (e: Exception) {
+            null
+        }
+        val intent = dialerPackage?.let { context.packageManager.getLaunchIntentForPackage(it) }
+            ?: Intent(Intent.ACTION_DIAL)
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return intent
+    }
+
     @WorkerThread
     private fun showCallNotification(call: Call, isIncoming: Boolean, friend: Friend? = null) {
         val notifiable = getNotifiableForCall(call)
 
-        val callNotificationIntent = LinphoneUtils.getCallActivityIntent(context).apply {
-            if (isIncoming) {
-                putExtra("IncomingCall", true)
-            } else {
-                putExtra("ActiveCall", true)
+        val systemDialerUi = org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)
+        val callNotificationIntent = if (systemDialerUi) {
+            systemDialerIntent()
+        } else {
+            LinphoneUtils.getCallActivityIntent(context).apply {
+                if (isIncoming) {
+                    putExtra("IncomingCall", true)
+                } else {
+                    putExtra("ActiveCall", true)
+                }
             }
         }
         val options = Compatibility.getPendingIntentActivityOptions(true)
@@ -1514,7 +1532,9 @@ class NotificationsManager
             setAutoCancel(false)
             setOngoing(true)
             setContentIntent(pendingIntent)
-            setFullScreenIntent(pendingIntent, true)
+            if (!org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)) {
+                setFullScreenIntent(pendingIntent, true)
+            }
         }
 
         if (!isIncoming) {

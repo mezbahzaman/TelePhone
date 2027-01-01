@@ -348,8 +348,12 @@ class CoreContext
                     val conferenceInfo = core.findConferenceInformationFromUri(call.remoteAddress)
                     // Do not show outgoing call view for conference calls, wait for connected state
                     if (conferenceInfo == null) {
-                        postOnMainThread {
-                            showCallActivity()
+                        if (!org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)) {
+                            postOnMainThread {
+                                showCallActivity()
+                            }
+                        } else {
+                            Log.i("$TAG Outgoing call is using the system dialer UI")
                         }
                     } else {
                         Log.i(
@@ -364,8 +368,12 @@ class CoreContext
                     }
                 }
                 Call.State.Connected -> {
-                    postOnMainThread {
-                        showCallActivity()
+                    if (!org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)) {
+                        postOnMainThread {
+                            showCallActivity()
+                        }
+                    } else {
+                        Log.i("$TAG Connected call stays on the system dialer UI")
                     }
 
                     if (previousCallState == Call.State.IncomingEarlyMedia && core.ringDuringIncomingEarlyMedia && !LinphoneUtils.isVideoEnabled(call)) {
@@ -1204,6 +1212,12 @@ class CoreContext
 
     @UiThread
     fun showCallActivity() {
+        if (org.linphone.telecom.GoogleDialerAccounts.placingOutgoing ||
+            org.linphone.telecom.GoogleDialerAccounts.hasSystemCallUi()
+        ) {
+            Log.i("$TAG Call is using the system dialer UI, not starting Call activity")
+            return
+        }
         Log.i("$TAG Starting Call activity")
         val intent = LinphoneUtils.getCallActivityIntent(context)
         val options = Compatibility.getPendingIntentActivityOptions(true)
