@@ -35,7 +35,7 @@ jobs:
           elif [ -n "${{ inputs.tag }}" ]; then
             TAG="${{ inputs.tag }}"
           else
-            TAG="v6.3.0.1"
+            TAG="v6.3.1"
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "Releasing ${TAG}"
@@ -127,7 +127,15 @@ jobs:
           name: TelePhone ${{ steps.release_tag.outputs.tag }}
           generate_release_notes: true
           body: |
-            Pixel Material 3 redesign of TelePhone (Linphone Android fork) with Google Sans, Material Symbols Rounded, AMOLED Black and Dynamic Color support.
+            TelePhone (Linphone Android fork) returns to the familiar default Linphone UI/UX with a modern centered adaptive launcher icon and improved Google Dialer integration.
+
+            ## Highlights
+            - Default Linphone interface restored (no Material 3 redesign)
+            - Custom splash screen removed
+            - New centered, color-bleeding adaptive launcher icon with monochrome themed-icon support
+            - Google Dialer calling accounts show only the account display name and app icon, without exposing the SIP address
+            - Main color selector available in User interface settings with Gray, Blue and Red added alongside the existing colors
+            - Appearance changes are saved before the activity recreates, avoiding spinner/theme loops
 
             ## Downloads
             - `${{ env.APK_ASSET }}` — signed, installable release APK
