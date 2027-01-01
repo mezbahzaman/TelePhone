@@ -215,10 +215,16 @@ class NotificationsManager
             Log.i("$TAG Call state changed: [$currentState]")
             when (currentState) {
                 Call.State.IncomingReceived, Call.State.IncomingEarlyMedia -> {
-                    Log.i(
-                        "$TAG Showing incoming call notification for [${call.remoteAddress.asStringUriOnly()}]"
-                    )
-                    showCallNotification(call, true)
+                    if (org.linphone.telecom.GoogleDialerAccounts.owns(call)) {
+                        Log.i(
+                            "$TAG Incoming call [${call.remoteAddress.asStringUriOnly()}] is shown by the system dialer"
+                        )
+                    } else {
+                        Log.i(
+                            "$TAG Showing incoming call notification for [${call.remoteAddress.asStringUriOnly()}]"
+                        )
+                        showCallNotification(call, true)
+                    }
                 }
                 Call.State.OutgoingInit -> {
                     Log.i(

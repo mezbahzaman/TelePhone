@@ -19,7 +19,9 @@
  */
 package org.linphone.ui.main.settings.fragment
 
+import android.content.Intent
 import android.os.Bundle
+import android.telecom.TelecomManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -69,6 +71,16 @@ class SettingsAdvancedCallFragment : GenericMainFragment() {
         binding.setBackClickListener {
             goBack()
         }
+
+        val openCallingAccounts = View.OnClickListener {
+            try {
+                startActivity(Intent(TelecomManager.ACTION_CHANGE_PHONE_ACCOUNTS))
+            } catch (e: Exception) {
+                org.linphone.core.tools.Log.e("[Settings] Can't open calling accounts: $e")
+            }
+        }
+        binding.callingAccountsTitle.setOnClickListener(openCallingAccounts)
+        binding.callingAccountsSubtitle.setOnClickListener(openCallingAccounts)
 
         viewModel.mediaEncryptionIndex.observe(viewLifecycleOwner) {
             setupMediaEncryptionPicker()

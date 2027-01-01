@@ -19,27 +19,49 @@
  */
 package org.linphone.telecom
 
+import android.net.Uri
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.telecom.Connection
 import android.telecom.ConnectionRequest
 import android.telecom.ConnectionService
+import android.telecom.DisconnectCause
 import android.telecom.PhoneAccountHandle
+import android.telecom.TelecomManager
 import org.linphone.LinphoneApplication.Companion.coreContext
+import org.linphone.core.GlobalState
 import org.linphone.core.tools.Log
 
 class TelecomConnectionService : ConnectionService() {
     companion object {
         private const val TAG = "[Telecom Connection Service]"
+        private const val CORE_WAIT_MS = 50L
+        private const val CORE_WAIT_ATTEMPTS = 160
     }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onCreateOutgoingConnection(
         connectionManagerPhoneAccount: PhoneAccountHandle?,
         request: ConnectionRequest
     ): Connection {
         val uri = request.address
-        Log.i("$TAG Received request with URI [$uri]")
+        Log.i("$TAG Received request with URI [$uri] account [${request.accountHandle?.id}]")
 
+        if (GoogleDialerAccounts.isCallingAccount(request.accountHandle)) {
+            return createManagedOutgoing(request.accountHandle, uri)
+        }
+
+        // Existing connection-manager path: start the SIP call in the app and
+        // let Telecom drop this placeholder connection.
         if (uri.toString().startsWith("tel:")) {
             Log.w("$TAG Uri is using tel: scheme, aborting Linphone call")
+            return Connection.createCanceledConnection()
+        }
+
+        if (!coreContext.isReady()) {
+            Log.e("$TAG Core is not ready, aborting connection-manager call")
             return Connection.createCanceledConnection()
         }
 
@@ -59,5 +81,109 @@ class TelecomConnectionService : ConnectionService() {
         }
 
         return Connection.createCanceledConnection()
+    }
+
+    override fun onCreateIncomingConnection(
+        connectionManagerPhoneAccount: PhoneAccountHandle?,
+        request: ConnectionRequest
+    ): Connection {
+        if (!GoogleDialerAccounts.isCallingAccount(request.accountHandle)) {
+            Log.w("$TAG Incoming connection is not for a SIP calling account")
+            return Connection.createFailedConnection(DisconnectCause(DisconnectCause.ERROR))
+        }
+
+        val connection = GoogleDialerConnection()
+        val extras = request.extras ?: Bundle()
+        connection.setInitialized()
+        connection.setRinging()
+        request.address?.let {
+            connection.setAddress(it, TelecomManager.PRESENTATION_ALLOWED)
+        }
+
+        whenCoreReady(0, connection) {
+            coreContext.postOnCoreThread {
+                val call = GoogleDialerAccounts.attachIncoming(connection, extras)
+                if (call == null) {
+                    connection.failFromTelecom("Incoming call is no longer ringing")
+                } else {
+                    val displayName = call.remoteAddress.displayName ?: call.remoteAddress.username
+                    mainHandler.post {
+                        connection.setCallerDisplayName(
+                            displayName,
+                            TelecomManager.PRESENTATION_ALLOWED
+                        )
+                    }
+                }
+            }
+        }
+        return connection
+    }
+
+    override fun onCreateOutgoingConnectionFailed(
+        connectionManagerPhoneAccount: PhoneAccountHandle?,
+        request: ConnectionRequest
+    ) {
+        Log.e("$TAG Outgoing connection failed for [${request.address}]")
+    }
+
+    override fun onCreateIncomingConnectionFailed(
+        connectionManagerPhoneAccount: PhoneAccountHandle?,
+        request: ConnectionRequest
+    ) {
+        Log.e("$TAG Incoming connection failed for [${request.address}]")
+        val key = request.extras?.getString(GoogleDialerAccounts.EXTRA_CALL_KEY)
+            ?: request.extras?.getBundle(TelecomManager.EXTRA_INCOMING_CALL_EXTRAS)
+                ?.getString(GoogleDialerAccounts.EXTRA_CALL_KEY)
+        if (key == null || !coreContext.isReady()) return
+        coreContext.postOnCoreThread { core ->
+            val call = core.calls.firstOrNull { GoogleDialerAccounts.callKey(it) == key }
+            if (call != null) {
+                Log.w("$TAG Declining incoming call because the system dialer could not show it")
+                coreContext.terminateCall(call)
+                GoogleDialerAccounts.forget(call)
+            }
+        }
+    }
+
+    private fun createManagedOutgoing(
+        handle: PhoneAccountHandle?,
+        uri: Uri?
+    ): Connection {
+        val connection = GoogleDialerConnection()
+        connection.setInitialized()
+        connection.setDialing()
+        if (uri != null) {
+            connection.setAddress(uri, TelecomManager.PRESENTATION_ALLOWED)
+        }
+        GoogleDialerAccounts.beginOutgoing(connection)
+        whenCoreReady(0, connection) {
+            GoogleDialerAccounts.placeOutgoing(connection, handle, uri)
+        }
+        return connection
+    }
+
+    private fun whenCoreReady(
+        attempt: Int,
+        connection: GoogleDialerConnection,
+        block: () -> Unit
+    ) {
+        val ready = try {
+            coreContext.isReady() && coreContext.core.globalState == GlobalState.On
+        } catch (e: Exception) {
+            false
+        }
+        if (ready) {
+            block()
+            return
+        }
+        if (attempt >= CORE_WAIT_ATTEMPTS) {
+            Log.e("$TAG Core did not start in time")
+            GoogleDialerAccounts.finishOutgoing()
+            connection.failFromTelecom("The phone service is not ready")
+            return
+        }
+        mainHandler.postDelayed({
+            whenCoreReady(attempt + 1, connection, block)
+        }, CORE_WAIT_MS)
     }
 }

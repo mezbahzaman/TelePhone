@@ -128,15 +128,19 @@ class CallsViewModel
             }
 
             if (LinphoneUtils.isCallIncoming(call.state)) {
-                Log.i("$TAG Asking activity to show incoming call fragment")
-                showIncomingCallEvent.postValue(Event(true))
+                if (!org.linphone.telecom.GoogleDialerAccounts.owns(call)) {
+                    Log.i("$TAG Asking activity to show incoming call fragment")
+                    showIncomingCallEvent.postValue(Event(true))
+                }
             } else if (LinphoneUtils.isCallEnding(call.state)) {
                 if (core.callsNb > 0) {
                     val newCurrentCall = core.currentCall ?: core.calls.firstOrNull()
                     if (newCurrentCall != null) {
                         if (LinphoneUtils.isCallIncoming(newCurrentCall.state)) {
-                            Log.i("$TAG Asking activity to show incoming call fragment")
-                            showIncomingCallEvent.postValue(Event(true))
+                            if (!org.linphone.telecom.GoogleDialerAccounts.owns(newCurrentCall)) {
+                                Log.i("$TAG Asking activity to show incoming call fragment")
+                                showIncomingCallEvent.postValue(Event(true))
+                            }
                         } else {
                             if (newCurrentCall.conference == null) {
                                 Log.i("$TAG Asking activity to show active call fragment")
@@ -181,7 +185,9 @@ class CallsViewModel
                         showOutgoingCallEvent.postValue(Event(true))
                     }
                     Call.State.IncomingReceived, Call.State.IncomingEarlyMedia -> {
-                        showIncomingCallEvent.postValue(Event(true))
+                        if (!org.linphone.telecom.GoogleDialerAccounts.owns(currentCall)) {
+                            showIncomingCallEvent.postValue(Event(true))
+                        }
                     }
                     else -> {}
                 }

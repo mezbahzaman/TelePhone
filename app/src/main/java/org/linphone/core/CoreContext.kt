@@ -547,6 +547,7 @@ class CoreContext
             Log.i(
                 "$TAG New account configured: [${account.params.identityAddress?.asStringUriOnly()}]"
             )
+            org.linphone.telecom.GoogleDialerAccounts.sync(core)
             if (!account.params.isPushNotificationAvailable) {
                 if (!corePreferences.keepServiceAlive) {
                     Log.w(
@@ -567,6 +568,7 @@ class CoreContext
             if (core.globalState != GlobalState.On) return
 
             Log.i("$TAG Account [${account.params.identityAddress?.asStringUriOnly()}] removed, clearing auth request dialog if needed")
+            org.linphone.telecom.GoogleDialerAccounts.sync(core)
             if (account.findAuthInfo() == digestAuthInfoPendingPasswordUpdate) {
                 Log.i("$TAG Removed account matches auth info pending password update, removing dialog")
                 clearAuthenticationRequestDialogEvent.postValue(Event(true))
@@ -817,6 +819,7 @@ class CoreContext
 
         contactsManager.onCoreStarted(core)
         telecomManager.onCoreStarted(core)
+        org.linphone.telecom.GoogleDialerAccounts.onCoreStarted(core)
         notificationsManager.onCoreStarted(core, oldVersion < 600000) // Re-create channels when migrating from a non 6.0 version
         Log.i("$TAG Started contacts, telecom & notifications managers")
 
@@ -845,6 +848,7 @@ class CoreContext
         Log.w("$TAG Core is being shut down, notifying managers so they can remove their listeners and do some cleanup if needed")
         contactsManager.onCoreStopped(core)
         telecomManager.onCoreStopped(core)
+        org.linphone.telecom.GoogleDialerAccounts.onCoreStopped(core)
         notificationsManager.onCoreStopped(core)
     }
 

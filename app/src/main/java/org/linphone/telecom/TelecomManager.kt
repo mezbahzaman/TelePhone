@@ -107,6 +107,11 @@ class TelecomManager
     fun onCallCreated(call: Call) {
         Log.i("$TAG Call to [${call.remoteAddress.asStringUriOnly()}] created in state [${call.state}]")
 
+        if (GoogleDialerAccounts.owns(call) || GoogleDialerAccounts.placingOutgoing) {
+            Log.i("$TAG Call is handled by a system calling account, skipping CallsManager")
+            return
+        }
+
         val address = call.callLog.remoteAddress
         var uri = address.asStringUriOnly().toUri()
 
