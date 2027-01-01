@@ -94,9 +94,22 @@ class SettingsFragment : GenericMainFragment() {
             viewModel.setTheme(value)
 
             when (value) {
-                0 -> Compatibility.forceLightMode(requireContext())
-                1 -> Compatibility.forceDarkMode(requireContext())
-                else -> Compatibility.setAutoLightDarkMode(requireContext())
+                0 -> {
+                    Compatibility.forceLightMode(requireContext())
+                    requireActivity().recreate()
+                }
+                1 -> {
+                    Compatibility.forceDarkMode(requireContext())
+                    requireActivity().recreate()
+                }
+                2 -> {
+                    Compatibility.forceDarkMode(requireContext())
+                    requireActivity().recreate()
+                }
+                else -> {
+                    Compatibility.setAutoLightDarkMode(requireContext())
+                    requireActivity().recreate()
+                }
             }
         }
 
@@ -303,6 +316,17 @@ class SettingsFragment : GenericMainFragment() {
                 viewModel.availableThemesValues.indexOf(theme)
             )
             binding.userInterfaceSettings.themeSpinner.onItemSelectedListener = themeListener
+        }
+
+        // Dynamic color (Android 12+)
+        viewModel.dynamicColor.observe(viewLifecycleOwner) { enabled ->
+            binding.userInterfaceSettings.dynamicColorSwitch.isChecked = enabled
+        }
+        binding.userInterfaceSettings.dynamicColorSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked != (viewModel.dynamicColor.value == true)) {
+                viewModel.setDynamicColor(isChecked)
+                requireActivity().recreate()
+            }
         }
 
         // Choose main color

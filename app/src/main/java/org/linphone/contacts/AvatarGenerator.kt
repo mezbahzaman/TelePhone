@@ -99,7 +99,7 @@ class AvatarGenerator(private val context: Context) {
         textPainter.isAntiAlias = true
         textPainter.textSize = textSize
         textPainter.color = textColor
-        textPainter.typeface = ResourcesCompat.getFont(context, R.font.noto_sans_800)
+        textPainter.typeface = ResourcesCompat.getFont(context, R.font.google_sans_800)
         return textPainter
     }
 

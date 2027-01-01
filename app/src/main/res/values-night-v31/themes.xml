@@ -1,10 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppSplashScreenTheme" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/background_color_alt_dark_mode</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/linphone_splashscreen</item>
+        <item name="windowSplashScreenBackground">@color/background_color_dark_mode</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_phone</item>
         <item name="postSplashScreenTheme">@style/Theme.Linphone</item>
-        <item name="android:windowSplashScreenBrandingImage">
-            @drawable/linphone_splashscreen_branding
-        </item>
+    </style>
+    <style name="Theme.LinphoneDynamic" parent="">
+        <item name="colorPrimary">@android:color/system_accent1_200</item>
+        <item name="colorOnPrimary">@android:color/system_accent1_900</item>
+        <item name="colorPrimaryContainer">@android:color/system_accent1_800</item>
+        <item name="colorOnPrimaryContainer">@android:color/system_accent1_100</item>
+        <item name="colorSecondary">@android:color/system_accent2_200</item>
+        <item name="colorOnSecondary">@android:color/system_accent2_900</item>
+        <item name="colorSecondaryContainer">@android:color/system_accent2_800</item>
+        <item name="colorOnSecondaryContainer">@android:color/system_accent2_100</item>
+        <item name="colorTertiary">@android:color/system_accent3_200</item>
+        <item name="colorOnTertiary">@android:color/system_accent3_900</item>
+        <item name="colorTertiaryContainer">@android:color/system_accent3_800</item>
+        <item name="colorOnTertiaryContainer">@android:color/system_accent3_100</item>
+        <item name="colorSurface">@android:color/system_neutral1_900</item>
+        <item name="colorOnSurface">@android:color/system_neutral1_100</item>
+        <item name="colorSurfaceVariant">@android:color/system_neutral2_800</item>
+        <item name="colorOnSurfaceVariant">@android:color/system_neutral2_200</item>
+        <item name="colorOutline">@android:color/system_neutral2_400</item>
+        <item name="colorOutlineVariant">@android:color/system_neutral2_700</item>
+        <item name="color_main1_500">@android:color/system_accent1_200</item>
+        <item name="color_main1_100">@android:color/system_accent1_800</item>
+        <item name="color_main2_000">@android:color/system_neutral1_900</item>
+        <item name="color_background_contrast_in_dark_mode">@android:color/system_neutral1_800</item>
+        <item name="color_grey_100">@android:color/system_neutral1_900</item>
+        <item name="color_text_field_background">@android:color/system_neutral2_800</item>
+        <item name="color_avatar_background">@android:color/system_accent1_800</item>
+        <item name="color_avatar_text">@android:color/system_accent1_100</item>
+        <item name="color_chat_bubble_incoming">@android:color/system_neutral2_800</item>
+        <item name="color_chat_bubble_outgoing">@android:color/system_accent1_800</item>
+        <item name="color_chat_bubble_reply">@android:color/system_neutral2_700</item>
+        <item name="color_chat_bubble_file">@android:color/system_neutral2_800</item>
+        <item name="color_button_background">@android:color/system_neutral2_800</item>
+        <item name="color_button_pressed_background">@android:color/system_neutral2_700</item>
+        <item name="color_button_disabled_background">@android:color/system_neutral2_900</item>
+        <item name="color_bottom_sheet_background">@android:color/system_neutral1_800</item>
+        <item name="color_bottom_sheet_handle">@android:color/system_neutral2_500</item>
+        <item name="color_conversation_send_area_background">@android:color/system_neutral1_900</item>
+        <item name="color_gradient_start">@android:color/system_neutral2_800</item>
+        <item name="color_gradient_end">@android:color/system_neutral1_900</item>
+        <item name="color_trust_background">@android:color/system_neutral2_800</item>
+        <item name="color_trust_track">@android:color/system_accent1_200</item>
     </style>
 </resources>

@@ -177,9 +177,13 @@ class SettingsViewModel
     val availableThemesNames = arrayListOf(
         AppUtils.getString(R.string.settings_user_interface_auto_theme_label),
         AppUtils.getString(R.string.settings_user_interface_light_theme_label),
-        AppUtils.getString(R.string.settings_user_interface_dark_theme_label)
+        AppUtils.getString(R.string.settings_user_interface_dark_theme_label),
+        AppUtils.getString(R.string.settings_user_interface_amoled_theme_label)
     )
-    val availableThemesValues = arrayListOf(-1, 0, 1)
+    val availableThemesValues = arrayListOf(-1, 0, 1, 2)
+
+    val dynamicColor = MutableLiveData<Boolean>()
+    val showDynamicColorSelector = MutableLiveData<Boolean>()
 
     val showColorSelector = MutableLiveData<Boolean>()
     val color = MutableLiveData<String>()
@@ -302,7 +306,8 @@ class SettingsViewModel
             showMeetingsSettings.postValue(!corePreferences.disableMeetings)
             ldapAvailable.postValue(core.ldapAvailable())
             showThemeSelector.postValue(corePreferences.darkModeAllowed)
-            showColorSelector.postValue(corePreferences.changeMainColorAllowed)
+            showColorSelector.postValue(false)
+            showDynamicColorSelector.postValue(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S)
             showAdvancedSettings.postValue(!corePreferences.hideAdvancedSettings)
             showDeveloperSettings.postValue(corePreferences.showDeveloperSettings)
         }
@@ -382,6 +387,7 @@ class SettingsViewModel
             autoShowDialpad.postValue(corePreferences.automaticallyShowDialpad)
             theme.postValue(corePreferences.darkMode)
             color.postValue(corePreferences.themeMainColor)
+            dynamicColor.postValue(corePreferences.dynamicColor)
 
             if (core.tunnelAvailable()) {
                 setupTunnel()
@@ -787,6 +793,15 @@ class SettingsViewModel
             Log.i("$TAG Theme [$themeValue] saved")
         }
         theme.value = themeValue
+    }
+
+    @UiThread
+    fun setDynamicColor(enabled: Boolean) {
+        coreContext.postOnCoreThread {
+            corePreferences.dynamicColor = enabled
+            Log.i("$TAG Dynamic color [$enabled] saved")
+        }
+        dynamicColor.value = enabled
     }
 
     @UiThread

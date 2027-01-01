@@ -101,6 +101,49 @@
             app:layout_constraintBottom_toBottomOf="@id/theme_spinner"
             app:layout_constraintEnd_toEndOf="@id/theme_spinner"/>
 
+        <androidx.constraintlayout.widget.Group
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="@{viewModel.showDynamicColorSelector ? View.VISIBLE : View.GONE}"
+            app:constraint_referenced_ids="dynamic_color_title, dynamic_color_subtitle, dynamic_color_switch" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/settings_title_style"
+            android:id="@+id/dynamic_color_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="10dp"
+            android:text="@string/settings_user_interface_dynamic_color_title"
+            android:labelFor="@id/dynamic_color_switch"
+            app:layout_constraintTop_toBottomOf="@id/theme_spinner"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/dynamic_color_switch"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/settings_subtitle_style"
+            android:id="@+id/dynamic_color_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="10dp"
+            android:text="@string/settings_user_interface_dynamic_color_subtitle"
+            app:layout_constraintTop_toBottomOf="@id/dynamic_color_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/dynamic_color_switch"/>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            style="@style/material_switch_style"
+            android:id="@+id/dynamic_color_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:checked="@{viewModel.dynamicColor}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/dynamic_color_title"
+            app:layout_constraintBottom_toBottomOf="@id/dynamic_color_subtitle" />
+
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/settings_title_padding_style"
             android:id="@+id/color_title"

@@ -71,7 +71,7 @@
                 android:layout_marginTop="10dp"
                 android:text="@string/call_dialog_zrtp_security_alert_message"
                 android:textSize="14sp"
-                android:textColor="@color/gray_main2_600"
+                android:textColor="?attr/color_main2_600"
                 android:gravity="center"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"

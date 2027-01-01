@@ -47,7 +47,7 @@
             android:onClick="@{() -> viewModel.conferenceModel.toggleFullScreen()}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/gray_900">
+            android:background="@color/call_background">
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/hinge_top"
@@ -179,7 +179,7 @@
                 android:contentDescription="@string/content_description_show_call_statistics"
                 android:background="@drawable/circle_transparent_dark_button_background"
                 android:visibility="@{!viewModel.fullScreenMode &amp;&amp; !viewModel.pipMode &amp;&amp; !conferenceViewModel.isPaused ? View.VISIBLE : View.GONE}"
-                android:tint="@{viewModel.qualityValue >= 2 ? @color/bc_white : viewModel.qualityValue >= 1 ? @color/orange_warning_600 : @color/red_danger_500, default=@color/bc_white}"
+                android:tint="@{viewModel.qualityValue >= 2 ? @color/bc_white : viewModel.qualityValue >= 1 ? @color/warning_600 : @color/danger_500, default=@color/bc_white}"
                 app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintTop_toTopOf="@id/back"
                 app:layout_constraintBottom_toBottomOf="@id/back"
@@ -230,11 +230,11 @@
                 android:background="@drawable/shape_squircle_in_call_button_background"
                 android:text="@string/conference_share_link_title"
                 android:textSize="18sp"
-                android:textColor="@color/gray_main2_400"
+                android:textColor="?attr/color_main2_400"
                 android:visibility="@{conferenceViewModel.participantDevices.size() > 1 || viewModel.pipMode ? View.GONE : View.VISIBLE}"
                 android:drawableStart="@drawable/share_network"
                 android:drawablePadding="8dp"
-                app:drawableTint="@color/gray_main2_400"
+                app:drawableTint="?attr/color_main2_400"
                 app:layout_constraintTop_toBottomOf="@id/waiting_for_others"
                 app:layout_constraintBottom_toBottomOf="@id/hinge_bottom"
                 app:layout_constraintStart_toStartOf="parent"
@@ -277,7 +277,7 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:orientation="vertical"
-                android:background="@color/gray_900"
+                android:background="@color/call_background"
                 android:gravity="center"
                 android:visibility="@{conferenceViewModel.isPaused ? View.VISIBLE : View.GONE, default=gone}"
                 app:layout_constraintStart_toStartOf="parent"

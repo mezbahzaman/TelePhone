@@ -363,6 +363,13 @@ class CorePreferences
         }
 
     @get:AnyThread @set:WorkerThread
+    var dynamicColor: Boolean
+        get() = config.getBool("ui", "dynamic_color", false)
+        set(value) {
+            config.setBool("ui", "dynamic_color", value)
+        }
+
+    @get:AnyThread @set:WorkerThread
     var themeMainColor: String
         get() = config.getString("ui", "theme_main_color", "orange")!!
         set(value) {

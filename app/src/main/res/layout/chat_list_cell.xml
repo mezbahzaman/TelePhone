@@ -5,7 +5,7 @@
 
     <data>
         <import type="android.view.View" />
-        <import type="org.linphone.ui.NotoSansFont" />
+        <import type="org.linphone.ui.GoogleSansFont" />
         <variable
             name="model"
             type="org.linphone.ui.main.chat.model.ConversationModel" />
@@ -59,9 +59,9 @@
             android:maxLines="1"
             android:ellipsize="end"
             android:text="@{model.isGroup ? model.subject : model.avatarModel.name, default=`John Doe`}"
-            android:textSize="14sp"
+            android:textSize="16sp"
             android:textColor="?attr/color_main2_800"
-            textFont="@{model.unreadMessageCount > 0 ? NotoSansFont.NotoSansExtraBold : NotoSansFont.NotoSansMedium}"
+            textFont="@{model.unreadMessageCount > 0 ? GoogleSansFont.GoogleSansExtraBold : GoogleSansFont.GoogleSansMedium}"
             app:layout_constraintVertical_chainStyle="packed"
             app:layout_constraintStart_toEndOf="@id/avatar"
             app:layout_constraintEnd_toStartOf="@id/right_border"
@@ -79,7 +79,7 @@
             android:textSize="14sp"
             android:textColor="?attr/color_main2_500"
             android:visibility="@{model.isBeingDeleted || model.lastMessageTextSender.length() == 0 || model.isComposing ? View.GONE : View.VISIBLE}"
-            textFont="@{model.unreadMessageCount > 0 ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            textFont="@{model.unreadMessageCount > 0 ? GoogleSansFont.GoogleSansBold : GoogleSansFont.GoogleSansRegular}"
             app:layout_constraintStart_toStartOf="@id/title"
             app:layout_constraintEnd_toStartOf="@id/last_message_icon"
             app:layout_constraintTop_toBottomOf="@id/title"
@@ -127,7 +127,7 @@
             android:text="@{model.isBeingDeleted ? @string/conversations_list_is_being_removed_label : model.isComposing ? model.composingLabel : model.lastMessageText, default=`Hello there!`}"
             android:textSize="14sp"
             android:textColor="?attr/color_main2_500"
-            textFont="@{model.isBeingDeleted || model.unreadMessageCount > 0 || model.isComposing ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            textFont="@{model.isBeingDeleted || model.unreadMessageCount > 0 || model.isComposing ? GoogleSansFont.GoogleSansBold : GoogleSansFont.GoogleSansRegular}"
             app:layout_constraintStart_toEndOf="@id/last_message_icon"
             app:layout_constraintEnd_toStartOf="@id/right_border"
             app:layout_constraintTop_toTopOf="@id/last_message_sender"

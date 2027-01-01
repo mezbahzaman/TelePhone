@@ -5,7 +5,7 @@
 
     <data>
         <import type="android.view.View" />
-        <import type="org.linphone.ui.NotoSansFont" />
+        <import type="org.linphone.ui.GoogleSansFont" />
         <variable
             name="viewModel"
             type="org.linphone.ui.main.viewmodel.AbstractMainViewModel" />
@@ -31,7 +31,7 @@
             android:drawableTint="@{viewModel.contactsSelected ? @color/main1_500 : @color/main2_600, default=@color/main2_600}"
             android:background="@drawable/squircle_transparent_button_background"
             android:text="@string/bottom_navigation_contacts_label"
-            textFont="@{viewModel.contactsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            textFont="@{viewModel.contactsSelected ? GoogleSansFont.GoogleSansBold : GoogleSansFont.GoogleSansRegular}"
             app:layout_constraintBottom_toTopOf="@id/calls"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -50,7 +50,7 @@
             android:drawablePadding="10dp"
             android:background="@drawable/squircle_transparent_button_background"
             android:text="@string/bottom_navigation_calls_label"
-            textFont="@{viewModel.callsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            textFont="@{viewModel.callsSelected ? GoogleSansFont.GoogleSansBold : GoogleSansFont.GoogleSansRegular}"
             app:layout_constraintBottom_toTopOf="@id/conversations"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -82,7 +82,7 @@
             android:background="@drawable/squircle_transparent_button_background"
             android:text="@string/bottom_navigation_conversations_label"
             android:visibility="@{viewModel.hideConversations ? View.GONE : View.VISIBLE}"
-            textFont="@{viewModel.conversationsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            textFont="@{viewModel.conversationsSelected ? GoogleSansFont.GoogleSansBold : GoogleSansFont.GoogleSansRegular}"
             app:layout_constraintBottom_toTopOf="@id/meetings"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -114,7 +114,7 @@
             android:background="@drawable/squircle_transparent_button_background"
             android:text="@string/bottom_navigation_meetings_label"
             android:visibility="@{viewModel.hideMeetings ? View.GONE : View.VISIBLE}"
-            textFont="@{viewModel.meetingsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            textFont="@{viewModel.meetingsSelected ? GoogleSansFont.GoogleSansBold : GoogleSansFont.GoogleSansRegular}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
