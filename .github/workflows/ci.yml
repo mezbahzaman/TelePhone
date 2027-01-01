@@ -48,13 +48,13 @@ jobs:
       - name: Create CI signing keystore
         run: |
           if [ -n "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > bc-android.keystore
+            echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 -d > app/bc-android.keystore
             printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=bc-android.keystore\n' \
               "${{ secrets.RELEASE_STORE_PASSWORD }}" \
               "${{ secrets.RELEASE_KEY_PASSWORD }}" \
               "${{ secrets.RELEASE_KEY_ALIAS }}" > keystore.properties
           else
-            keytool -genkeypair -v -keystore bc-android.keystore \
+            keytool -genkeypair -v -keystore app/bc-android.keystore \
               -alias telephone-ci -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass telephone-ci -keypass telephone-ci \
               -dname "CN=TelePhone CI, OU=TelePhone, O=TelePhone, L=Internet, C=US"
