@@ -230,7 +230,7 @@
         <item name="color_bottom_sheet_disabled_menu">#0B0D0F</item>
     </style>
 
-    <style name="Theme.LinphoneDynamic" />
+    <style name="Theme.LinphoneDynamic" parent="" />
 
     <style name="Theme.LinphoneTerracotta" parent="Theme.Linphone" />
     <style name="Theme.LinphoneLavender" parent="Theme.Linphone" />
