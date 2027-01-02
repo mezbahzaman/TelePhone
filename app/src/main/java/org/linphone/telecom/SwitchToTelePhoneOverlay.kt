@@ -29,6 +29,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.DisplayMetrics
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -164,7 +165,9 @@ object SwitchToTelePhoneOverlay {
             return
         }
         val view = try {
-            LayoutInflater.from(context).inflate(R.layout.overlay_switch_to_telephone_button, null)
+            val themedContext = ContextThemeWrapper(context, overlayThemeRes())
+            LayoutInflater.from(themedContext)
+                .inflate(R.layout.overlay_switch_to_telephone_button, null)
         } catch (e: Exception) {
             Log.e("$TAG Failed to inflate overlay button: $e")
             return
@@ -199,6 +202,24 @@ object SwitchToTelePhoneOverlay {
             } catch (e: Exception) {
                 Log.w("$TAG Failed to remove floating switch button: $e")
             }
+        }
+    }
+
+    private fun overlayThemeRes(): Int {
+        return when (corePreferences.themeMainColor) {
+            "terracotta" -> R.style.Theme_LinphoneTerracotta
+            "lavender" -> R.style.Theme_LinphoneLavender
+            "honey" -> R.style.Theme_LinphoneHoney
+            "burgundy" -> R.style.Theme_LinphoneBurgundy
+            "mint" -> R.style.Theme_LinphoneMint
+            "coral" -> R.style.Theme_LinphoneCoral
+            "plum" -> R.style.Theme_LinphonePlum
+            "titanium" -> R.style.Theme_LinphoneTitanium
+            "mineral_blue" -> R.style.Theme_LinphoneMineralBlue
+            "gray" -> R.style.Theme_LinphoneGray
+            "blue" -> R.style.Theme_LinphoneBlue
+            "red" -> R.style.Theme_LinphoneRed
+            else -> R.style.Theme_Linphone
         }
     }
 
