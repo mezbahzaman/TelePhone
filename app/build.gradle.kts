@@ -107,8 +107,8 @@ android {
         minSdk = 28 // Android 9 (Pie)
         targetSdk = 37 // Android 17 (Cinnamon Bun)
 
-        versionCode = 602021
-        versionName = "6.3.6"
+        versionCode = 602022
+        versionName = "6.3.7"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
