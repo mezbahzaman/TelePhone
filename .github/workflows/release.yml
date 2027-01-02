@@ -147,7 +147,8 @@ jobs:
             - Default Linphone interface with theme and main-color selectors in User interface settings
             - App-wide font selector (Noto Sans, Google Sans, Lato, Linotte, Roboto, Inter, Poppins, Montserrat, Open Sans)
             - In-app update checker on launch and manual update check in Settings, with Update now / Remind me later / Never ask again
-            - Rounded, medium-sized TelePhone calling-account icon for Google Dialer
+            - Draggable, edge-snapping floating TelePhone button over Google Dialer calls to switch into TelePhone's in-call UI without dropping the call
+            - Circular TelePhone calling-account icon with transparent corners in Google Dialer's account picker
             - Daily automatic upstream sync workflow that rebuilds and publishes a release when upstream or the fork changes
 
             ## Downloads
