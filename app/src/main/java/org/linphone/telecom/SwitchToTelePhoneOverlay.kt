@@ -22,6 +22,7 @@ package org.linphone.telecom
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Outline
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.os.Build
@@ -29,12 +30,12 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.DisplayMetrics
-import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewOutlineProvider
 import android.view.WindowManager
 import androidx.annotation.AnyThread
 import androidx.annotation.UiThread
@@ -54,11 +55,12 @@ import org.linphone.utils.LinphoneUtils
 object SwitchToTelePhoneOverlay {
     private const val TAG = "[Dialer Call Overlay]"
     private const val PREFS = "dialer_call_overlay"
-    private const val PREF_EDGE = "edge"
+    private const val PREF_X = "x"
     private const val PREF_Y = "y"
+    private const val PREF_LEGACY_EDGE = "edge"
     private const val EDGE_LEFT = 0
     private const val EDGE_RIGHT = 1
-    private const val BUTTON_SIZE_DP = 56
+    private const val BUTTON_SIZE_DP = 64
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -165,13 +167,17 @@ object SwitchToTelePhoneOverlay {
             return
         }
         val view = try {
-            val themedContext = ContextThemeWrapper(context, overlayThemeRes())
-            LayoutInflater.from(themedContext)
-                .inflate(R.layout.overlay_switch_to_telephone_button, null)
+            LayoutInflater.from(context).inflate(R.layout.overlay_switch_to_telephone_button, null)
         } catch (e: Exception) {
             Log.e("$TAG Failed to inflate overlay button: $e")
             return
         }
+        view.outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: Outline) {
+                outline.setOval(0, 0, view.width, view.height)
+            }
+        }
+        view.clipToOutline = true
         val params = createLayoutParams(context, wm)
         setupTouchListener(view, params, wm)
         try {
@@ -205,35 +211,23 @@ object SwitchToTelePhoneOverlay {
         }
     }
 
-    private fun overlayThemeRes(): Int {
-        return when (corePreferences.themeMainColor) {
-            "terracotta" -> R.style.Theme_LinphoneTerracotta
-            "lavender" -> R.style.Theme_LinphoneLavender
-            "honey" -> R.style.Theme_LinphoneHoney
-            "burgundy" -> R.style.Theme_LinphoneBurgundy
-            "mint" -> R.style.Theme_LinphoneMint
-            "coral" -> R.style.Theme_LinphoneCoral
-            "plum" -> R.style.Theme_LinphonePlum
-            "titanium" -> R.style.Theme_LinphoneTitanium
-            "mineral_blue" -> R.style.Theme_LinphoneMineralBlue
-            "gray" -> R.style.Theme_LinphoneGray
-            "blue" -> R.style.Theme_LinphoneBlue
-            "red" -> R.style.Theme_LinphoneRed
-            else -> R.style.Theme_Linphone
-        }
-    }
-
     private fun createLayoutParams(context: Context, wm: WindowManager): WindowManager.LayoutParams {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val screen = screenSize(wm)
         val buttonPx = dpToPx(context, BUTTON_SIZE_DP)
-        val edge = prefs.getInt(PREF_EDGE, EDGE_RIGHT)
+        val maxX = (screen.x - buttonPx).coerceAtLeast(0)
         val maxY = (screen.y - buttonPx).coerceAtLeast(0)
-        val y = prefs.getInt(PREF_Y, (screen.y * 0.35f).toInt()).coerceIn(0, maxY)
-        val x = if (edge == EDGE_LEFT) 0 else (screen.x - buttonPx).coerceAtLeast(0)
+        val defaultX = maxX
+        val savedX = if (prefs.contains(PREF_X)) {
+            prefs.getInt(PREF_X, defaultX)
+        } else {
+            val edge = prefs.getInt(PREF_LEGACY_EDGE, EDGE_RIGHT)
+            if (edge == EDGE_LEFT) 0 else maxX
+        }
+        val savedY = prefs.getInt(PREF_Y, (screen.y * 0.35f).toInt())
         return WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.WRAP_CONTENT,
+            buttonPx,
+            buttonPx,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
@@ -241,8 +235,8 @@ object SwitchToTelePhoneOverlay {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            this.x = x
-            this.y = y
+            this.x = savedX.coerceIn(0, maxX)
+            this.y = savedY.coerceIn(0, maxY)
         }
     }
 
@@ -282,7 +276,7 @@ object SwitchToTelePhoneOverlay {
                 }
                 MotionEvent.ACTION_UP -> {
                     if (dragging) {
-                        snapToEdge(v, params, wm)
+                        savePosition(params)
                     } else {
                         onButtonTapped()
                     }
@@ -290,7 +284,7 @@ object SwitchToTelePhoneOverlay {
                     true
                 }
                 MotionEvent.ACTION_CANCEL -> {
-                    if (dragging) snapToEdge(v, params, wm)
+                    if (dragging) savePosition(params)
                     dragging = false
                     true
                 }
@@ -299,23 +293,11 @@ object SwitchToTelePhoneOverlay {
         }
     }
 
-    private fun snapToEdge(
-        view: View,
-        params: WindowManager.LayoutParams,
-        wm: WindowManager
-    ) {
+    private fun savePosition(params: WindowManager.LayoutParams) {
         val context = coreContext.context
-        val screen = screenSize(wm)
-        val width = view.width.takeIf { it > 0 } ?: dpToPx(context, BUTTON_SIZE_DP)
-        val height = view.height.takeIf { it > 0 } ?: dpToPx(context, BUTTON_SIZE_DP)
-        val centerX = params.x + width / 2
-        val edge = if (centerX < screen.x / 2) EDGE_LEFT else EDGE_RIGHT
-        params.x = if (edge == EDGE_LEFT) 0 else (screen.x - width).coerceAtLeast(0)
-        params.y = params.y.coerceIn(0, (screen.y - height).coerceAtLeast(0))
-        updateView(wm, view, params)
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit()
-            .putInt(PREF_EDGE, edge)
+            .putInt(PREF_X, params.x)
             .putInt(PREF_Y, params.y)
             .apply()
     }
