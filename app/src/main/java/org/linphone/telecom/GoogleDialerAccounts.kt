@@ -22,6 +22,7 @@ package org.linphone.telecom
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Bundle
 import android.telecom.PhoneAccount
@@ -129,12 +130,11 @@ object GoogleDialerAccounts {
             currentIds.add(handleId)
             val handle = PhoneAccountHandle(component, handleId)
             val label = labelFor(account)
-            // Keep the Google Dialer entry minimal: only the account display name and app icon.
+            // Keep the Google Dialer entry minimal: only the account display name and a
+            // plain dialer handset icon with a transparent background.
             // Address, subscription address and short description expose the SIP URI there.
-            // Use a circular, transparent-cornered icon so Google Dialer shows a round badge
-            // beside the SIM cards instead of a square frame.
             val phoneAccount = PhoneAccount.builder(handle, label)
-                .setIcon(TelePhoneAccountIcons.createRoundedPhoneAccountIcon(context))
+                .setIcon(Icon.createWithResource(context, R.drawable.ic_calling_account))
                 .setCapabilities(PhoneAccount.CAPABILITY_CALL_PROVIDER)
                 .setHighlightColor(context.getColor(R.color.main1_500))
                 .setSupportedUriSchemes(listOf(PhoneAccount.SCHEME_TEL, PhoneAccount.SCHEME_SIP))

@@ -20,8 +20,11 @@
 package org.linphone.ui.assistant.fragment
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -73,8 +76,25 @@ class PermissionsFragment : GenericFragment() {
             Log.w(
                 "$TAG Not all permissions were granted, leaving anyway, they will be asked again later..."
             )
+            leave()
+        } else if (canDrawOverlays()) {
+            leave()
+        } else {
+            requestOverlayPermission()
         }
-        leave()
+    }
+
+    private val overlayPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (canDrawOverlays()) {
+            Log.i("$TAG Overlay permission has been granted")
+        } else {
+            Log.w("$TAG Overlay permission has been denied")
+        }
+        if (!leaving && areAllPermissionsGranted()) {
+            leave()
+        }
     }
 
     private val telecomManagerPermissionLauncher = registerForActivityResult(
@@ -113,9 +133,19 @@ class PermissionsFragment : GenericFragment() {
 
         binding.setGrantAllClickListener {
             Log.i("$TAG Requesting all permissions")
-            requestPermissionLauncher.launch(
-                Compatibility.getAllRequiredPermissionsArray()
-            )
+            if (allRuntimePermissionsGranted()) {
+                if (!canDrawOverlays()) {
+                    requestOverlayPermission()
+                } else if (!Compatibility.hasFullScreenIntentPermission(requireContext())) {
+                    Compatibility.requestFullScreenIntentPermission(requireContext())
+                } else {
+                    leave()
+                }
+            } else {
+                requestPermissionLauncher.launch(
+                    Compatibility.getAllRequiredPermissionsArray()
+                )
+            }
         }
 
         if (ContextCompat.checkSelfPermission(
@@ -132,6 +162,9 @@ class PermissionsFragment : GenericFragment() {
                 "$TAG Android 14 or newer detected & full screen intent permission hasn't been granted!"
             )
             Compatibility.requestFullScreenIntentPermission(requireContext())
+        } else if (savedInstanceState == null && allRuntimePermissionsGranted() && !canDrawOverlays()) {
+            Log.i("$TAG Runtime permissions are already granted, requesting overlay permission")
+            requestOverlayPermission()
         }
     }
 
@@ -142,6 +175,43 @@ class PermissionsFragment : GenericFragment() {
             Log.i("$TAG All permissions have been granted, skipping")
             leave()
         }
+    }
+
+    private fun canDrawOverlays(): Boolean {
+        return try {
+            Settings.canDrawOverlays(requireContext())
+        } catch (e: Exception) {
+            Log.w("$TAG Failed to read overlay permission state: $e")
+            false
+        }
+    }
+
+    private fun requestOverlayPermission() {
+        if (canDrawOverlays()) return
+        Log.i("$TAG Requesting SYSTEM_ALERT_WINDOW permission")
+        try {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:${requireContext().packageName}")
+            )
+            overlayPermissionLauncher.launch(intent)
+        } catch (e: Exception) {
+            Log.e("$TAG Failed to open overlay permission settings: $e")
+        }
+    }
+
+    private fun allRuntimePermissionsGranted(): Boolean {
+        for (permission in Compatibility.getAllRequiredPermissionsArray()) {
+            if (
+                ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    permission
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                return false
+            }
+        }
+        return true
     }
 
     private fun leave() {
@@ -188,6 +258,8 @@ class PermissionsFragment : GenericFragment() {
     }
 
     private fun areAllPermissionsGranted(): Boolean {
+        val overlayGranted = canDrawOverlays()
+        viewModel.setOverlayPermissionGranted(overlayGranted)
         for (permission in Compatibility.getAllRequiredPermissionsArray()) {
             val granted = ContextCompat.checkSelfPermission(requireContext(), permission) == PackageManager.PERMISSION_GRANTED
             viewModel.setPermissionGranted(permission, granted)
@@ -196,6 +268,10 @@ class PermissionsFragment : GenericFragment() {
                 return false
             }
 
+        }
+        if (!overlayGranted) {
+            Log.w("$TAG Permission [SYSTEM_ALERT_WINDOW] hasn't been granted yet!")
+            return false
         }
         return Compatibility.hasFullScreenIntentPermission(requireContext())
     }

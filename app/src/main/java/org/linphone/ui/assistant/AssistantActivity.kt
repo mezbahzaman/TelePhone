@@ -22,6 +22,7 @@ package org.linphone.ui.assistant
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.Settings
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -141,6 +142,17 @@ class AssistantActivity : GenericActivity() {
                 Log.w("$TAG Permission [$permission] hasn't been granted yet!")
                 return false
             }
+        }
+
+        val overlayGranted = try {
+            Settings.canDrawOverlays(this)
+        } catch (e: Exception) {
+            Log.w("$TAG Failed to read overlay permission state: $e")
+            false
+        }
+        if (!overlayGranted) {
+            Log.w("$TAG Permission [SYSTEM_ALERT_WINDOW] hasn't been granted yet!")
+            return false
         }
 
         val granted = Compatibility.hasFullScreenIntentPermission(this)

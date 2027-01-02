@@ -44,6 +44,8 @@ constructor() : GenericViewModel() {
 
     val accessLocalNetworkPermissionGranted = MutableLiveData<Boolean>()
 
+    val overlayPermissionGranted = MutableLiveData<Boolean>()
+
     init {
         if (Compatibility.isAccessLocalNetworkPermissionGranted(coreContext.context)) {
             accessLocalNetworkPermissionGranted.postValue(true)
@@ -59,5 +61,10 @@ constructor() : GenericViewModel() {
             Manifest.permission.POST_NOTIFICATIONS -> postNotificationsPermissionGranted.postValue(granted)
             Manifest.permission.ACCESS_LOCAL_NETWORK -> accessLocalNetworkPermissionGranted.postValue(granted)
         }
+    }
+
+    fun setOverlayPermissionGranted(granted: Boolean) {
+        Log.i("$TAG Overlay permission is ${if (granted) "granted" else "not granted yet/denied"}")
+        overlayPermissionGranted.postValue(granted)
     }
 }

@@ -22,6 +22,7 @@ package org.linphone.telecom
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.telecom.CallRedirectionService
@@ -142,7 +143,7 @@ class TelecomRedirectionService : CallRedirectionService() {
         )
 
         val account = PhoneAccount.builder(accountHandle, context.getString(R.string.app_name))
-            .setIcon(TelePhoneAccountIcons.createRoundedPhoneAccountIcon(context))
+            .setIcon(Icon.createWithResource(context, R.drawable.ic_calling_account))
             .setCapabilities(PhoneAccount.CAPABILITY_CONNECTION_MANAGER)
             .setHighlightColor(context.getColor(R.color.main1_500))
             .setSupportedUriSchemes(listOf(PhoneAccount.SCHEME_SIP))
