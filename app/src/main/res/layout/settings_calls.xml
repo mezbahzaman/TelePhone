@@ -266,6 +266,50 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/settings_title_style"
+            android:id="@+id/dialer_overlay_title"
+            android:onClick="@{() -> viewModel.toggleDialerOverlay()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="10dp"
+            android:text="@string/settings_calls_show_dialer_overlay_title"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:labelFor="@id/dialer_overlay_switch"
+            app:layout_constraintTop_toTopOf="@id/dialer_overlay_switch"
+            app:layout_constraintBottom_toBottomOf="@id/dialer_overlay_switch"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/dialer_overlay_switch"/>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            style="@style/material_switch_style"
+            android:id="@+id/dialer_overlay_switch"
+            android:onClick="@{() -> viewModel.toggleDialerOverlay()}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="16dp"
+            android:checked="@{viewModel.dialerOverlayEnabled}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/call_redirection_service_switch" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/settings_subtitle_style"
+            android:id="@+id/dialer_overlay_permission_subtitle"
+            android:onClick="@{() -> viewModel.requestDialerOverlayPermission()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="4dp"
+            android:text="@string/settings_calls_show_dialer_overlay_permission_subtitle"
+            android:visibility="@{viewModel.dialerOverlayNeedsPermission ? View.VISIBLE : View.GONE}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialer_overlay_switch" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/settings_title_style"
             android:id="@+id/advanced_call_settings"
             android:onClick="@{advancedCallSettingsClickListener}"
             android:layout_width="0dp"
@@ -283,7 +327,7 @@
             app:layout_constraintHorizontal_bias="1"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/call_redirection_service_switch"/>
+            app:layout_constraintTop_toBottomOf="@id/dialer_overlay_permission_subtitle"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

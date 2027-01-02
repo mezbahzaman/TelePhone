@@ -34,6 +34,7 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import androidx.annotation.AnyThread
 import androidx.annotation.MainThread
 import androidx.annotation.WorkerThread
@@ -72,6 +73,7 @@ import org.linphone.core.Friend
 import org.linphone.core.MediaDirection
 import org.linphone.core.RegistrationState
 import org.linphone.core.tools.Log
+import org.linphone.telecom.SwitchToTelePhoneOverlay
 import org.linphone.ui.main.MainActivity
 import org.linphone.ui.main.MainActivity.Companion.ARGUMENTS_CHAT
 import org.linphone.ui.main.MainActivity.Companion.ARGUMENTS_CONVERSATION_ID
@@ -97,6 +99,7 @@ class NotificationsManager
         const val INTENT_HANGUP_CALL_NOTIF_CODE = 3
         const val INTENT_TOGGLE_SPEAKER_CALL_NOTIF_CODE = 4
         const val INTENT_CALL_REDIRECTION_NOTIF_CODE = 5
+        const val INTENT_OPEN_IN_TELEPHONE_CALL_NOTIF_CODE = 6
 
         const val INTENT_NOTIF_ID = "NOTIFICATION_ID"
 
@@ -1482,6 +1485,7 @@ class NotificationsManager
             R.drawable.phone
         }
 
+        val systemDialerUi = org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)
         val declineIntent = getCallDeclinePendingIntent(notifiable)
         val style = if (isIncoming) {
             if (!Compatibility.hasFullScreenIntentPermission(context)) {
@@ -1541,8 +1545,25 @@ class NotificationsManager
             setAutoCancel(false)
             setOngoing(true)
             setContentIntent(pendingIntent)
-            if (!org.linphone.telecom.GoogleDialerAccounts.usesSystemCallUi(call)) {
+            if (!systemDialerUi) {
                 setFullScreenIntent(pendingIntent, true)
+            }
+        }
+
+        if (systemDialerUi) {
+            val canDrawOverlays = try {
+                Settings.canDrawOverlays(context)
+            } catch (e: Exception) {
+                false
+            }
+            if (!canDrawOverlays) {
+                val openInTelePhoneIntent = getOpenInTelePhonePendingIntent()
+                val openAction = NotificationCompat.Action.Builder(
+                    R.drawable.phone,
+                    context.getString(R.string.notification_open_in_telephone),
+                    openInTelePhoneIntent
+                ).build()
+                builder.addAction(openAction)
             }
         }
 
@@ -1818,6 +1839,18 @@ class NotificationsManager
             me
         )
         notify(notifiable.notificationId, notification, CHAT_TAG)
+    }
+
+    @AnyThread
+    private fun getOpenInTelePhonePendingIntent(): PendingIntent {
+        val intent = SwitchToTelePhoneOverlay.getCallActivityIntent(context, false)
+        return PendingIntent.getActivity(
+            context,
+            INTENT_OPEN_IN_TELEPHONE_CALL_NOTIF_CODE,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            Compatibility.getPendingIntentActivityOptions(true).toBundle()
+        )
     }
 
     @AnyThread

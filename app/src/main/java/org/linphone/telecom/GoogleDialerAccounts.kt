@@ -82,6 +82,7 @@ object GoogleDialerAccounts {
             if (state == Call.State.End || state == Call.State.Error || state == Call.State.Released) {
                 forget(call)
             }
+            SwitchToTelePhoneOverlay.refresh()
         }
 
         @WorkerThread
@@ -100,6 +101,7 @@ object GoogleDialerAccounts {
         try {
             sync(core)
             core.addListener(coreListener)
+            SwitchToTelePhoneOverlay.refresh()
         } catch (e: Exception) {
             Log.e("$TAG Failed to start calling-account sync: $e")
         }
@@ -112,6 +114,7 @@ object GoogleDialerAccounts {
         } catch (e: Exception) {
             Log.e("$TAG Failed to remove calling-account listener: $e")
         }
+        SwitchToTelePhoneOverlay.hide()
     }
 
     @WorkerThread
@@ -284,11 +287,13 @@ object GoogleDialerAccounts {
     fun beginOutgoing(connection: GoogleDialerConnection) {
         placingOutgoing = true
         pendingOutgoing = connection
+        SwitchToTelePhoneOverlay.refresh()
     }
 
     fun finishOutgoing() {
         placingOutgoing = false
         pendingOutgoing = null
+        SwitchToTelePhoneOverlay.refresh()
     }
 
     @WorkerThread
@@ -368,6 +373,7 @@ object GoogleDialerAccounts {
         val key = callKey(call)
         ownedCallKeys.add(key)
         connections[key] = connection
+        SwitchToTelePhoneOverlay.refresh()
     }
 
     fun forget(call: Call?) {
@@ -375,6 +381,7 @@ object GoogleDialerAccounts {
         val key = callKey(call)
         ownedCallKeys.remove(key)
         connections.remove(key)
+        SwitchToTelePhoneOverlay.refresh()
     }
 
     @AnyThread

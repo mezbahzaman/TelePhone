@@ -58,6 +58,7 @@ import org.linphone.compatibility.Compatibility
 import org.linphone.core.tools.Log
 import org.linphone.databinding.CallActivityBinding
 import org.linphone.telecom.RedirectionHandler
+import org.linphone.telecom.SwitchToTelePhoneOverlay
 import org.linphone.ui.GenericActivity
 import org.linphone.ui.call.conference.fragment.ActiveConferenceCallFragmentDirections
 import org.linphone.ui.call.conference.fragment.ConferenceLayoutMenuDialogFragment
@@ -356,6 +357,13 @@ class CallActivity : GenericActivity() {
             RedirectionHandler.useLinphone = true
             RedirectionHandler.responseLatch?.countDown()
         }
+
+        if (intent.extras?.getBoolean("IncomingCall", false) == true) {
+            Log.i("$TAG Showing incoming call UI requested by intent")
+            binding.root.post {
+                if (!isFinishing && !isDestroyed) navigateToIncomingCallUi()
+            }
+        }
     }
 
     override fun onStart() {
@@ -395,6 +403,8 @@ class CallActivity : GenericActivity() {
     override fun onResume() {
         super.onResume()
 
+        SwitchToTelePhoneOverlay.setCallActivityVisible(true)
+
         val isInPipMode = isInPictureInPictureMode
         Log.i("$TAG onResume: is in PiP mode? [$isInPipMode]")
         if (::callViewModel.isInitialized) {
@@ -416,6 +426,8 @@ class CallActivity : GenericActivity() {
         coreContext.enableProximitySensor(false)
 
         super.onPause()
+
+        SwitchToTelePhoneOverlay.setCallActivityVisible(false)
 
         bottomSheetDialog?.dismiss()
         bottomSheetDialog = null
@@ -541,6 +553,17 @@ class CallActivity : GenericActivity() {
                     sharedViewModel.foldingState.value = foldingFeature
                 }
             }
+        }
+    }
+
+    private fun navigateToIncomingCallUi() {
+        try {
+            val navController = findNavController(R.id.call_nav_container)
+            if (navController.currentDestination?.id != R.id.incomingCallFragment) {
+                navController.navigate(IncomingCallFragmentDirections.actionGlobalIncomingCallFragment())
+            }
+        } catch (e: Exception) {
+            Log.e("$TAG Failed to show incoming call UI: $e")
         }
     }
 

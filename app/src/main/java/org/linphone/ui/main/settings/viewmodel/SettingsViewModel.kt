@@ -22,6 +22,7 @@ package org.linphone.ui.main.settings.viewmodel
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Vibrator
+import android.provider.Settings
 import androidx.annotation.UiThread
 import androidx.annotation.WorkerThread
 import androidx.core.net.toUri
@@ -41,6 +42,7 @@ import org.linphone.core.MediaEncryption
 import org.linphone.core.Tunnel
 import org.linphone.core.VFS
 import org.linphone.core.tools.Log
+import org.linphone.telecom.SwitchToTelePhoneOverlay
 import org.linphone.ui.AppFonts
 import org.linphone.ui.GenericViewModel
 import org.linphone.ui.main.settings.model.CardDavLdapModel
@@ -101,6 +103,12 @@ class SettingsViewModel
     val callRedirectionServiceAvailable = MutableLiveData<Boolean>()
     val callRedirectionServiceEnabledEvent: MutableLiveData<Event<Boolean>> by lazy {
         MutableLiveData<Event<Boolean>>()
+    }
+
+    val dialerOverlayEnabled = MutableLiveData<Boolean>()
+    val dialerOverlayNeedsPermission = MutableLiveData<Boolean>()
+    val dialerOverlayPermissionRequestEvent: MutableLiveData<Event<Boolean>> by lazy {
+        MutableLiveData()
     }
 
     // Conversations settings
@@ -368,6 +376,8 @@ class SettingsViewModel
         }
 
         callRedirectionServiceAvailable.value = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q
+        dialerOverlayEnabled.value = corePreferences.showDialerCallOverlay
+        dialerOverlayNeedsPermission.value = corePreferences.showDialerCallOverlay && !canDrawOverlays()
 
         coreContext.postOnCoreThread { core ->
             isUiSecureModeEnabled.postValue(corePreferences.enableSecureMode)
@@ -621,6 +631,44 @@ class SettingsViewModel
     @UiThread
     fun reloadCallRedirection() {
         callRedirectionService.postValue(corePreferences.useCallRedirectionService)
+    }
+
+    @UiThread
+    fun toggleDialerOverlay() {
+        val newValue = dialerOverlayEnabled.value != true
+        val canDrawOverlays = canDrawOverlays()
+        if (newValue && !canDrawOverlays) {
+            Log.i("$TAG Overlay permission isn't granted yet, opening system settings")
+            dialerOverlayPermissionRequestEvent.postValue(Event(true))
+        }
+        coreContext.postOnCoreThread {
+            corePreferences.showDialerCallOverlay = newValue
+            dialerOverlayEnabled.postValue(newValue)
+            dialerOverlayNeedsPermission.postValue(newValue && !canDrawOverlays)
+            SwitchToTelePhoneOverlay.refresh()
+        }
+    }
+
+    @UiThread
+    fun reloadDialerOverlay() {
+        val enabled = corePreferences.showDialerCallOverlay
+        dialerOverlayEnabled.postValue(enabled)
+        dialerOverlayNeedsPermission.postValue(enabled && !canDrawOverlays())
+        SwitchToTelePhoneOverlay.refresh()
+    }
+
+    @UiThread
+    fun requestDialerOverlayPermission() {
+        dialerOverlayPermissionRequestEvent.postValue(Event(true))
+    }
+
+    private fun canDrawOverlays(): Boolean {
+        return try {
+            Settings.canDrawOverlays(coreContext.context)
+        } catch (e: Exception) {
+            Log.w("$TAG Failed to read overlay permission state: $e")
+            false
+        }
     }
 
     @UiThread

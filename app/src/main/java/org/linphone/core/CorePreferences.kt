@@ -132,6 +132,13 @@ class CorePreferences
         }
 
     @get:AnyThread @set:WorkerThread
+    var showDialerCallOverlay: Boolean
+        get() = config.getBool("app", "show_dialer_call_overlay", true)
+        set(value) {
+            config.setBool("app", "show_dialer_call_overlay", value)
+        }
+
+    @get:AnyThread @set:WorkerThread
     var letUserChooseToRedirectCallOrNot: Boolean
         get() = config.getBool("app", "call_redirection_requests_user_confirmation", true)
         set(value) {

@@ -23,6 +23,7 @@ import android.app.Activity
 import android.content.Intent
 import android.media.RingtoneManager
 import android.net.Uri
+import android.provider.Settings
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -235,6 +236,21 @@ class SettingsFragment : GenericMainFragment() {
             }
         }
 
+        viewModel.dialerOverlayPermissionRequestEvent.observe(viewLifecycleOwner) {
+            it.consume {
+                Log.i("$TAG Opening overlay permission settings for Dialer switch button")
+                try {
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:${requireContext().packageName}")
+                    )
+                    startActivity(intent)
+                } catch (e: Exception) {
+                    Log.e("$TAG Failed to open overlay permission settings: $e")
+                }
+            }
+        }
+
         // Setup sort contacts by spinner
         val sortContactsByAdapter = ArrayAdapter(
             requireContext(),
@@ -414,6 +430,7 @@ class SettingsFragment : GenericMainFragment() {
         super.onResume()
 
         viewModel.reloadCallRedirection()
+        viewModel.reloadDialerOverlay()
         viewModel.reloadLdapServers()
         viewModel.reloadConfiguredCardDavServers()
         viewModel.reloadShowDeveloperSettings()
