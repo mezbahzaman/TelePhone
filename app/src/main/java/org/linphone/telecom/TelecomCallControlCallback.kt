@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.LinphoneApplication.Companion.corePreferences
+import org.linphone.core.AudioDevice
 import org.linphone.core.Call
 import org.linphone.core.CallListenerStub
 import org.linphone.core.Reason
@@ -50,7 +51,28 @@ class TelecomCallControlCallback(
 
     private var mutedByTelecomManager = false
 
+    @Volatile
+    private var availableEndpoints: List<CallEndpointCompat> = emptyList()
+
+    @Volatile
+    private var currentEndpointType: Int = CallEndpointCompat.TYPE_UNKNOWN
+
+    @Volatile
+    private var firstEndpointReceived = false
+
+    @Volatile
+    private var endpointRequestInFlight = false
+
+    @Volatile
+    private var pendingAudioDeviceType: AudioDevice.Type? = null
+
     private val callListener = object : CallListenerStub() {
+        @WorkerThread
+        override fun onAudioDeviceChanged(call: Call, audioDevice: AudioDevice) {
+            Log.i("$TAG Call audio device changed to [${audioDevice.deviceName} (${audioDevice.type})]")
+            syncAudioRouteToTelecom(audioDevice.type)
+        }
+
         @WorkerThread
         override fun onStateChanged(call: Call, state: Call.State?, message: String) {
             Log.i("$TAG Call [${call.remoteAddress.asStringUriOnly()}] state changed [$state]")
@@ -116,11 +138,76 @@ class TelecomCallControlCallback(
         }
 
         callControl.availableEndpoints.onEach { list ->
-            Log.i("$TAG New available audio endpoints list but ignoring it")
+            availableEndpoints = list
+            Log.i("$TAG New available audio endpoints list with [${list.size}] endpoint(s)")
+            for (endpoint in list) {
+                Log.i(
+                    "$TAG Available audio endpoint [${endpoint.name}] with type [${endpointTypeToString(endpoint.type)}]"
+                )
+            }
+
+            if (firstEndpointReceived) {
+                coreContext.postOnCoreThread {
+                    val audioDevice = call.outputAudioDevice
+                    if (audioDevice != null) {
+                        syncAudioRouteToTelecom(audioDevice.type)
+                    }
+                }
+            }
         }.launchIn(scope)
 
         callControl.currentCallEndpoint.onEach { endpoint ->
-            Log.i("$TAG Android requests us to use [${endpoint.name}] audio endpoint with type [${endpointTypeToString(endpoint.type)}], ignoring it")
+            Log.i(
+                "$TAG Android requests us to use [${endpoint.name}] audio endpoint with type [${endpointTypeToString(endpoint.type)}]"
+            )
+            currentEndpointType = endpoint.type
+            if (!firstEndpointReceived) {
+                firstEndpointReceived = true
+                Log.i(
+                    "$TAG Initial system audio endpoint, keeping Linphone audio route and syncing Telecom with it"
+                )
+                coreContext.postOnCoreThread {
+                    val audioDevice = call.outputAudioDevice
+                    if (audioDevice != null) {
+                        syncAudioRouteToTelecom(audioDevice.type)
+                    }
+                }
+                return@onEach
+            }
+
+            val route = routeForEndpointType(endpoint.type)
+            if (route == null) {
+                Log.w(
+                    "$TAG System audio endpoint type [${endpointTypeToString(endpoint.type)}] doesn't match any Linphone audio device type, ignoring it"
+                )
+                return@onEach
+            }
+
+            coreContext.postOnCoreThread {
+                val currentDevice = call.outputAudioDevice
+                if (currentDevice != null && route.contains(currentDevice.type)) {
+                    Log.i(
+                        "$TAG Linphone is already using [${currentDevice.type}] output audio device, no route change needed"
+                    )
+                    return@postOnCoreThread
+                }
+
+                Log.i(
+                    "$TAG Applying system audio endpoint [${endpoint.name}] route [$route] to Linphone call"
+                )
+                if (!AudioUtils.applyAudioRouteChangeInLinphone(call, route)) {
+                    Log.w("$TAG Failed to apply audio route change, trying again in 200ms")
+                    coreContext.postOnCoreThreadDelayed({
+                        if (!AudioUtils.applyAudioRouteChangeInLinphone(call, route)) {
+                            Log.e("$TAG Failed to apply audio route change after retry")
+                            val audioDevice = call.outputAudioDevice
+                            if (audioDevice != null) {
+                                syncAudioRouteToTelecom(audioDevice.type)
+                            }
+                        }
+                    }, 200)
+                }
+            }
         }.launchIn(scope)
 
         callControl.isMuted.onEach { muted ->
@@ -149,6 +236,100 @@ class TelecomCallControlCallback(
                 }
             }
         }.launchIn(scope)
+    }
+
+    @WorkerThread
+    private fun syncAudioRouteToTelecom(audioDeviceType: AudioDevice.Type) {
+        val endpointType = endpointTypeForAudioDeviceType(audioDeviceType)
+        if (endpointType == CallEndpointCompat.TYPE_UNKNOWN) {
+            Log.w(
+                "$TAG No system audio endpoint matches Linphone audio device type [$audioDeviceType], not syncing"
+            )
+            return
+        }
+        if (currentEndpointType == endpointType) {
+            Log.i(
+                "$TAG System audio endpoint already matches Linphone audio device type [$audioDeviceType], no sync needed"
+            )
+            return
+        }
+
+        val endpoint = availableEndpoints.find { it.type == endpointType }
+        if (endpoint == null) {
+            Log.w(
+                "$TAG No available system audio endpoint with type [${endpointTypeToString(endpointType)}] to match Linphone audio device type [$audioDeviceType]"
+            )
+            return
+        }
+
+        val state = call.state
+        if (state == Call.State.End || state == Call.State.Released || state == Call.State.Error) {
+            return
+        }
+
+        if (endpointRequestInFlight) {
+            Log.i(
+                "$TAG An audio endpoint change request is already in flight, remembering [$audioDeviceType] for next sync"
+            )
+            pendingAudioDeviceType = audioDeviceType
+            return
+        }
+
+        endpointRequestInFlight = true
+        scope.launch {
+            try {
+                Log.i(
+                    "$TAG Asking Telecom to use [${endpoint.name}] audio endpoint with type [${endpointTypeToString(endpoint.type)}] to match Linphone route"
+                )
+                val result = callControl.requestEndpointChange(endpoint)
+                if (result is CallControlResult.Error) {
+                    Log.w(
+                        "$TAG Failed to request audio endpoint change to [${endpoint.name}]: $result"
+                    )
+                } else {
+                    Log.i("$TAG Audio endpoint change request to [${endpoint.name}] succeeded")
+                }
+            } catch (e: Exception) {
+                Log.e("$TAG Exception while requesting audio endpoint change: $e")
+            } finally {
+                endpointRequestInFlight = false
+                val pending = pendingAudioDeviceType
+                pendingAudioDeviceType = null
+                if (pending != null) {
+                    coreContext.postOnCoreThread {
+                        syncAudioRouteToTelecom(pending)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun routeForEndpointType(type: Int): List<AudioDevice.Type>? {
+        return when (type) {
+            CallEndpointCompat.TYPE_EARPIECE -> arrayListOf(AudioDevice.Type.Earpiece)
+            CallEndpointCompat.TYPE_SPEAKER -> arrayListOf(AudioDevice.Type.Speaker)
+            CallEndpointCompat.TYPE_BLUETOOTH -> arrayListOf(
+                AudioDevice.Type.Bluetooth,
+                AudioDevice.Type.HearingAid
+            )
+            CallEndpointCompat.TYPE_WIRED_HEADSET -> arrayListOf(
+                AudioDevice.Type.Headphones,
+                AudioDevice.Type.Headset
+            )
+            else -> null
+        }
+    }
+
+    private fun endpointTypeForAudioDeviceType(type: AudioDevice.Type): Int {
+        return when (type) {
+            AudioDevice.Type.Earpiece -> CallEndpointCompat.TYPE_EARPIECE
+            AudioDevice.Type.Speaker -> CallEndpointCompat.TYPE_SPEAKER
+            AudioDevice.Type.Bluetooth, AudioDevice.Type.HearingAid ->
+                CallEndpointCompat.TYPE_BLUETOOTH
+            AudioDevice.Type.Headphones, AudioDevice.Type.Headset ->
+                CallEndpointCompat.TYPE_WIRED_HEADSET
+            else -> CallEndpointCompat.TYPE_UNKNOWN
+        }
     }
 
     private fun answerCall() {

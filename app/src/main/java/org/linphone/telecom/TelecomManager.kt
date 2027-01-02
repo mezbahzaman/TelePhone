@@ -153,19 +153,33 @@ class TelecomManager
             }
         }
 
+        val isVideoCall = LinphoneUtils.isVideoEnabled(call)
         val type = if (!call.core.isVideoEnabled) {
-            Log.i("$TAG Video has been disabled completely at the Core level, using CALL_TYPE_AUDIO_CALL")
+            Log.i(
+                "$TAG Video has been disabled completely at the Core level, using CALL_TYPE_AUDIO_CALL"
+            )
             CallAttributesCompat.CALL_TYPE_AUDIO_CALL
         } else if (Build.MANUFACTURER == "samsung") {
             // Contrary to what is written below about CALL_TYPE_VIDEO_CALL, on Samsung devices it creates various issues:
             // - For S23 series, it will prevent hearing sound on the earpiece when device is near the head ;
             // - On at least S26 and Z Fold 8 devices, it will make notifications received during a call using the earpiece switch to loudspeaker for a second or two.
             // It seems Samsung firmware behaves as if the call was actually in video mode and thus using the speaker.
-            Log.w("$TAG Samsung device detected using Build.MANUFACTURER [${Build.MANUFACTURER}], applying workaround to prevent various issues")
+            Log.w(
+                "$TAG Samsung device detected using Build.MANUFACTURER [${Build.MANUFACTURER}], applying workaround to prevent various issues"
+            )
+            CallAttributesCompat.CALL_TYPE_AUDIO_CALL
+        } else if (!isVideoCall) {
+            // This call only uses audio, do not tell Telecom it is a video call:
+            // Telecom automatically routes video calls to the speaker, which makes its state
+            // and the actual Linphone audio route disagree.
+            Log.i(
+                "$TAG Call is audio only, using CALL_TYPE_AUDIO_CALL so Telecom keeps the earpiece route by default"
+            )
             CallAttributesCompat.CALL_TYPE_AUDIO_CALL
         } else {
-            // Always set type to video (if enabled in Core) as it indicates that video is supported, not that it's being used at the time
+            // Set type to video only when video is actually enabled in the call params
             // https://developer.android.com/reference/kotlin/androidx/core/telecom/CallAttributesCompat#CALL_TYPE_VIDEO_CALL()
+            Log.i("$TAG Call is video capable, using CALL_TYPE_VIDEO_CALL")
             CallAttributesCompat.CALL_TYPE_VIDEO_CALL
         }
 
